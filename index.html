@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>หารกันดี</title>
+<meta name="description" content="เก็บมัดจำ จดค่าใช้จ่าย และหารค่าทริปกับเพื่อน">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#85ced1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="หารกันดี">
+<meta property="og:title" content="หารกันดี">
+<meta property="og:description" content="เก็บมัดจำ จดค่าใช้จ่าย และหารค่าทริปกับเพื่อน">
+<meta property="og:url" content="https://wissanu-muji.github.io/trip/">
+<meta property="og:image" content="https://wissanu-muji.github.io/trip/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="หารกันดี">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<style>
+/* สีหลัก: PANTONE 14-4812 Aqua Splash (ค่าบนจอโดยประมาณ #85CED1) */
+:root{--aqua:#85ced1;--mist:#f3f9f9;--ink:#0b2c31;--deep:#0a656c;--mute:#547074;--line:#dcebec;--wash:#e2f3f4;
+--get:#dcf3cf;--getInk:#23560f;--pay:#fde5df;--payInk:#a3301c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--mist);color:var(--ink);font:16px/1.5 Anuphan,system-ui,sans-serif;overflow-x:clip}
+main{max-width:600px;margin:auto;padding:4px 18px 130px}
+header{position:sticky;top:0;z-index:5;background:var(--mist)}
+.sum header{background:var(--aqua)}
+header>div{max-width:600px;margin:auto;min-height:56px;padding:4px 8px 4px 18px;display:flex;align-items:center;gap:4px}
+header b{flex:1;min-width:0;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{border:0;background:none;padding:8px 10px;font-weight:500}
+header .back{margin-left:-12px;padding:8px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin:8px 0 14px}
+h2{font-size:20px;font-weight:600;margin:34px 0 6px}
+h3{font-size:16px;font-weight:600;margin:20px 0 8px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:14px;font-weight:400}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:0;background:var(--wash);color:var(--ink);font-weight:500;padding:9px 16px}
+button.main{background:var(--aqua);font-weight:600}
+button:active{transform:scale(.97)}
+button.link{background:none;color:var(--deep);padding:8px 6px}
+button.del{color:var(--payInk)}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+label{display:block;margin:14px 0 0;font-weight:500;font-size:15px}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #87a5a8;border-radius:14px;background:#fff;font-size:16px;font-weight:400}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>label{flex:1;min-width:130px}
+.card{background:#fff;border-radius:20px;margin:10px 0}
+.item{display:flex;gap:12px;align-items:center;padding:14px 16px;width:100%;text-align:left}
+.item>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.item b{font-weight:600}
+.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;text-align:right}
+.list>*+*{border-top:1px solid var(--line)}
+button.item{background:none;border-radius:0;font-weight:400}.list{overflow:hidden}
+button.card{background:#fff;border-radius:20px}
+.hero{position:relative;background:var(--aqua);margin:-4px -18px 26px;padding:4px 18px 52px;border-image:linear-gradient(var(--aqua),var(--aqua)) fill 0/0/0 100vmax}
+.hero:after{content:"";position:absolute;left:50%;bottom:-3px;width:100vw;height:26px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 26' preserveAspectRatio='none'%3E%3Cpath d='M0 14C50-4 90-2 140 10S240 26 290 12 370 2 400 8V40H0Z' fill='%23f3f9f9'/%3E%3C/svg%3E") 0 0/100% 32px no-repeat}
+.hero h1{font-size:22px;font-weight:600;margin:0}
+.hero p{margin:0}.hero .lab{margin-top:22px;font-weight:500}
+.hero .big{font-size:46px;line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hero .row{margin-top:14px}.hero button.main{background:var(--ink);color:#fff}.hero button{background:#fff}.hero button.link{background:none;color:var(--ink)}
+.how{margin:0 0 14px;padding-left:22px}.how li{margin:6px 0}.how a{color:var(--deep);font-weight:500}
+.fam{display:flex;align-items:center;gap:4px;margin-top:8px}.fam input{margin:0!important}.fam button{flex:none;width:48px;min-height:48px;padding:0;display:grid;place-items:center;color:var(--ink)}#fadd{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.code{font-size:34px;font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums;margin:6px 0 2px}.codein{font-size:26px!important;font-weight:600!important;text-align:center;letter-spacing:.14em;text-transform:uppercase}.or{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}.or button{width:100%;min-height:52px}.login .fam .link{width:48px}#fam2 .checks{grid-template-columns:1fr}#fam2 span{flex:1;min-width:0}.pd{padding:16px}.pd p{margin:4px 0 10px}
+.dp summary .i{flex:none;width:20px;height:20px;color:var(--mute);transition:transform .18s}.dp[open] summary .i{transform:rotate(180deg)}.dp .sub{padding:0 16px 10px;background:var(--mist)}.dp .sub>div{display:flex;align-items:center;gap:8px;min-height:48px;font-size:15px}.dp .sub>div+div{border-top:1px solid var(--line)}.dp .sub span{flex:1;min-width:0}
+.alb{display:flex;align-items:center;gap:4px;margin-top:12px}.alb a,.alb .add{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border-radius:14px;background:#fff;color:var(--ink);font-weight:500;text-decoration:none}.alb .link{color:var(--ink);min-height:44px}
+.loc{display:flex;align-items:center;gap:12px;margin-top:12px}.loc span{flex:1;min-width:0;overflow-wrap:anywhere}
+.loc a{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 12px;border-radius:14px;background:#fff;color:var(--ink);font-weight:500;text-decoration:none;white-space:nowrap}
+.trip .mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex .item{padding-bottom:4px}.bl{padding:0 16px 12px;display:flex}
+.bl button,.bl .file{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px 6px 10px;font-size:14px;font-weight:500}
+.bl svg.i,.cov svg.i{width:20px;height:20px}.bl .file{background:none;color:var(--deep);padding-left:0}
+.cov .file{display:flex;gap:6px;align-items:center}.cov img.b{width:52px;height:68px}
+.bill{display:block;width:100%;border-radius:14px;margin:12px 0}
+.wait{background:#fbeebb;color:#5e4700}
+.join{margin:6px 0 10px}.join .checks{max-height:228px;overflow:auto;padding-right:8px}.join summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 10px;border-radius:14px;background:var(--wash);font-weight:500}.join svg.i{width:20px;height:20px}
+.cf{padding:14px 16px}.cf .row{margin-top:10px}.cf .row button{padding:9px 14px}
+.trip .badge{position:absolute;right:10px;top:10px;z-index:1;padding:3px 9px;border-radius:9px;font-size:13px;font-weight:600}
+.sheet .checks{grid-template-columns:1fr}.sheet .checks .num{margin-left:auto}
+.pg{height:10px;border-radius:5px;background:#d5e8ea;overflow:hidden;margin:10px 0 4px}.pg i{display:block;height:100%;background:var(--deep);border-radius:5px}
+.rh{display:flex;align-items:center;gap:8px;margin-top:34px}.rh h2{flex:1;margin:0}
+.done summary{padding:12px 16px;font-weight:500;color:var(--deep)}
+.tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px max(10px,env(safe-area-inset-bottom))}
+.tabs button{flex:1;max-width:112px;min-height:52px;padding:5px 2px;background:none;color:var(--mute);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.tabs button[aria-current]{color:var(--deep);font-weight:600}
+.tabs button.fab{flex:none;width:58px;height:58px;margin:-20px 8px 0;border-radius:20px;background:var(--aqua);color:var(--ink);justify-content:center;border:4px solid #fff;box-sizing:content-box}
+.tabs .fab svg{stroke-width:2.4}
+.tag{display:inline-block;padding:4px 10px;border-radius:10px;font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.get{background:var(--get);color:var(--getInk)}.pay{background:var(--pay);color:var(--payInk)}.zero{background:#e8eeee}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.more{padding:0 16px 16px}
+.act{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.act button{min-height:40px;padding:6px 14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}td{padding:5px 0;vertical-align:top}td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sum td{border-top:1px solid var(--line);font-weight:600}
+.box{padding:6px 16px 8px}.box td{padding:7px 0}.box .mute td,.box td.mute{font-size:14px}
+tr.head td{font-weight:600;padding-top:16px}tr.head:first-child td{padding-top:7px}
+.eq{color:var(--deep);font-weight:600}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92vh;border-radius:26px 26px 0 0;color:inherit;background:#fff;overscroll-behavior:contain}
+dialog[open]{animation:up .24s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(60px)}}
+dialog::backdrop{background:rgba(11,44,49,.45)}
+dialog form,.sheet{padding:12px 20px 20px}
+dialog form:before,.sheet:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:#c6d9db;margin:0 auto 12px}
+.top{display:flex;align-items:center;gap:10px}.top h2{flex:1;margin:0}
+.top button{padding:9px;border-radius:50%;width:44px}
+.foot{position:sticky;bottom:0;background:#fff;padding:10px 0 4px;margin-bottom:-8px}.foot .main{flex:1;min-height:52px}
+.extra{margin-top:14px}.extra summary{color:var(--deep);font-weight:500;padding:10px 0}
+.sheet .amt{font-size:36px;font-weight:700;margin:4px 0;letter-spacing:-.02em}
+.sheet .item{padding:10px 0;border-top:1px solid var(--line)}.sheet .row{margin-top:14px}
+.sheet ol{padding-left:22px;margin:6px 0}.sheet li{margin:6px 0}
+.qr{display:block;width:min(240px,70vw);margin:8px auto;image-rendering:pixelated}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:4px 12px;margin-top:8px}
+.checks label{margin:0;font-weight:400;display:flex;gap:10px;align-items:center;min-height:44px}
+.checks input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--deep)}
+.checks input[type=number]{width:96px;margin:0 0 0 auto;min-height:42px;padding:6px 10px}
+.checks select{width:104px;margin:0 0 0 auto;min-height:42px;padding:6px 10px}.checks label:has(select){grid-column:1/-1}
+.err{color:var(--payInk);font-weight:500}.err:empty{display:none}
+.login{max-width:400px;margin:9vh auto 0}.login button.main{width:100%;min-height:52px;margin-top:16px}.login .link{width:100%}
+.logo{width:76px;height:76px;border-radius:22px;display:block;margin-bottom:20px}
+.empty{text-align:center;padding:40px 10px}.empty .logo{margin:0 auto 16px}
+.trips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.trip{position:relative;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:14px;border-radius:20px;background:#fff;text-align:left;overflow:hidden}
+.trip:before{content:"";position:absolute;left:0;right:0;top:0;height:36%;background:var(--c,var(--aqua))}
+.trip:after{content:"";position:absolute;left:-1px;right:-1px;top:calc(36% - 15px);height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 17' preserveAspectRatio='none'%3E%3Cpath d='M0 9C22-3 40-2 62 7S108 17 130 8 160 1 170 5V30H0Z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.trip b{font-weight:600;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.trip:nth-child(3n+2){--c:#a8ddd3}.trip:nth-child(3n){--c:#79bccd}
+.trip img{position:absolute;left:0;top:0;width:100%;height:56%;object-fit:cover}
+.trip.pic:before{display:none}.trip.pic:after{top:calc(56% - 15px)}.trip.pic b{-webkit-line-clamp:2}
+.sw{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sw label{margin:0;position:relative}
+.dt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #87a5a8;border-radius:14px;background:#fff;font-size:16px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}.dt{width:100%;text-align:left}.dt .no{color:#5d7679}.dt .i{flex:none}@media(max-width:380px){.dt .i{display:none}}
+#cal{max-width:420px;user-select:none;-webkit-user-select:none}#cal .ch{display:flex;align-items:center;gap:4px;margin-bottom:6px}#cal .ch button{background:none;width:44px;padding:0;display:grid;place-items:center}
+#cal .ch .ti{flex:1;width:auto;display:flex;align-items:center;gap:4px;padding:0 8px;font-size:19px;font-weight:600}#cal .ti .i{width:18px;height:18px;transition:transform .18s}#cal .ti[aria-expanded=true] .i{transform:rotate(180deg)}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;min-height:284px;align-content:start}.cg span{display:grid;place-items:center;height:36px;font-size:13px;color:var(--mute)}
+.cg button{position:relative;min-height:44px;height:44px;padding:0;border-radius:0;background:none;font-size:16px;font-weight:400;font-variant-numeric:tabular-nums;z-index:0}
+.cg button:before{content:"";position:absolute;z-index:-1;width:44px;height:44px;border-radius:50%;left:50%;top:0;transform:translateX(-50%)}
+.cg .td{font-weight:600;color:var(--deep)}.cg .td:before{box-shadow:inset 0 0 0 1.5px var(--deep)}.cg .on{color:#fff;font-weight:600}.cg .on:before{background:var(--deep);box-shadow:none}
+.cg .in{background:var(--wash)}.cg .s{background:linear-gradient(90deg,transparent 50%,var(--wash) 50%)}.cg .e{background:linear-gradient(90deg,var(--wash) 50%,transparent 50%)}
+@media(hover:hover){.cg button:not(.on):hover:before{background:var(--wash)}}
+.cm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:284px;align-content:center}.cm button{min-height:56px;background:none}.cm .on{background:var(--deep);color:#fff}
+.cr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.cr button{text-align:left;background:#fff;border:1px solid var(--line);font-weight:400;padding:8px 14px;line-height:1.4}.cr b{display:block;font-variant-numeric:tabular-nums}.cr [aria-pressed=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);background:var(--mist)}.cr small{color:var(--mute);font-size:13px}
+#cal .cf2{display:flex;align-items:center;gap:8px;margin-top:10px}#cal .cf2 .main{margin-left:auto;min-width:120px}
+#cal .sl{animation:sl .18s ease-out}@keyframes sl{from{opacity:.2;transform:translateX(var(--dx))}}
+@media(min-width:620px){#cal{margin:auto}}
+.sw input,.file input{position:absolute;opacity:0;width:44px;min-height:44px;height:44px;margin:0;padding:0;cursor:pointer}
+.sw span{display:block;width:36px;height:36px;margin:4px;border-radius:50%}
+.sw input:checked+span{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}.sw input:focus-visible+span,.file:focus-within{outline:3px solid var(--deep);outline-offset:6px}
+.cov{display:flex;gap:10px;align-items:center;margin-top:6px}.cov img{width:104px;height:60px;object-fit:cover;border-radius:12px}
+.file{position:relative;overflow:hidden;margin:0;background:var(--wash);border-radius:14px;padding:11px 16px;font-size:16px;cursor:pointer}.file:focus-within{outline-offset:2px}.file input{width:100%;height:100%;left:0;top:0}
+.trip.new{background:none;border:2px dashed #87b9bd;justify-content:center;align-items:center;gap:6px;color:var(--deep)}.trip.new:before,.trip.new:after{display:none}
+#toast{position:fixed;z-index:9;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;width:max-content;max-width:88vw}
+#toast:empty{display:none}
+#bar{position:fixed;z-index:10;top:0;left:0;height:3px;width:35%;background:var(--deep);visibility:hidden}.busy #bar,.sync #bar{visibility:visible;animation:go 1s linear infinite}@keyframes go{from{left:-35%}to{left:100%}}
+@media(min-width:620px){dialog{margin:auto;border-radius:26px}.tabs{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:16px;border:0;border-radius:26px;padding-bottom:8px;box-shadow:0 6px 24px rgba(10,101,108,.18)}}
+@media(prefers-reduced-motion:reduce){*,dialog[open]{animation:none!important}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header id="head" hidden></header>
+<div id="bar"></div>
+<main id="app"><p class="mute">กำลังโหลด…</p></main>
+<dialog id="dlg"></dialog>
+<dialog id="cal" aria-label="เลือกวันที่"></dialog>
+<div id="toast" role="status"></div>
+<script>
+/* หน้าแอปอยู่บน GitHub Pages ข้อมูลอยู่ใน Google Sheet เรียกผ่าน Apps Script */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbww1ziIS3EhC7nA6Gy13dCE2oWldfS4UYg0jTnBKLenee0THOUd-UjCPVutoI1dxxw/exec',HOME=location.origin+location.pathname;
+  function runner(){
+    var ok,no,r={withSuccessHandler:function(f){ok=f;return r},withFailureHandler:function(f){no=f;return r},
+      api:function(){
+        fetch(API,{method:'POST',body:JSON.stringify([].slice.call(arguments))}).then(function(x){if(!x.ok)throw Error(x.status);return x.text()})
+         .then(function(t){return JSON.parse(t.split(API+'?').join(HOME+'?'))}).then(function(d){ok(d)},function(e){no(e)});
+      }};
+    return r;
+  }
+  window.google={script:{get run(){return runner()},url:{getLocation:function(cb){
+    var p={};new URLSearchParams(location.search).forEach(function(v,k){p[k]=v});cb({parameter:p});
+  }}}};
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var S={joins:[],token:'',user:null,trips:[],view:null,tab:'sum',email:''};
+var $=function(q,r){return (r||document).querySelector(q)},$$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
+var app=$('#app'),dlg=$('#dlg');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function baht(n){return Number(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function day(s){if(!s)return '';var p=s.split('-');return new Date(+p[0],p[1]-1,+p[2]).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}
+function days(t){return [day(t.startDate),day(t.endDate)].filter(Boolean).join(' – ')}
+function store(v){try{if(v===undefined)return localStorage.getItem('trip_token')||'';if(!v){C={views:{},covers:{}};S.trips=[];S.joins=[];localStorage.removeItem('trip_cache')}v?localStorage.setItem('trip_token',v):localStorage.removeItem('trip_token')}catch(e){}return ''}
+var tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(function(){$('#toast').textContent=''},3500)}
+
+/* ---- จำข้อมูลล่าสุดไว้ในเครื่อง: แสดงทันที แล้วค่อยเช็กของใหม่เบื้องหลัง ---- */
+var C={views:{},covers:{}},seq=0,nxt=null,redraw=false,live=0;
+function keep(){
+  var d={j:S.joins,u:S.user,t:S.trips,v:C.views,c:C.covers};
+  try{localStorage.setItem('trip_cache',JSON.stringify(d))}catch(e){try{d.c={};localStorage.setItem('trip_cache',JSON.stringify(d))}catch(x){try{localStorage.removeItem('trip_cache')}catch(y){}}}
+}
+function same(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+/* โหลดเบื้องหลัง ไม่ล็อกหน้าจอ ถ้าระหว่างนั้นมีการบันทึก จะทิ้งคำตอบเก่า */
+function quiet(action,payload,ok,no){
+  var s=seq;live++;document.body.classList.add('sync');
+  function end(){if(!--live)document.body.classList.remove('sync');return s===seq&&S.token}
+  google.script.run.withSuccessHandler(function(r){
+    if(!end())return;
+    if(r&&r.ok)return ok(r.data);
+    if(r&&r.code==='AUTH')return out(r.error);
+    (no||oops)(new Error(r?r.error:'ไม่ได้รับคำตอบจากระบบ'));
+  }).withFailureHandler(function(){if(end())toast('อัปเดตไม่ได้ กำลังแสดงข้อมูลที่โหลดไว้ล่าสุด')}).api(S.token,action,payload||{});
+}
+function out(msg){
+  if(S.joins.length&&!S.trips.length)msg='คนจัดทริปไม่ได้รับคำขอนี้ ถามเขา แล้วขอเข้าใหม่ได้';
+  S.token='';store(null);if(dlg.open)dlg.close();login(msg);
+}
+function fresh(v){
+  var id=v.trip.id,on=S.view&&S.view.trip.id===id;
+  if(same(v,on?S.view:C.views[id]))return;
+  if(on&&dlg.open)nxt=v;else if(on)show(v);else{C.views[id]=v;keep()}
+}
+dlg.addEventListener('close',function(){
+  if(dlg.open)return;
+  if(nxt&&S.view&&S.view.trip.id===nxt.trip.id)show(nxt);else if(redraw&&S.page==='home')drawHome();
+});
+function call(action,payload){
+  seq++;nxt=null;
+  document.body.classList.add('busy');
+  return new Promise(function(ok,no){
+    google.script.run.withSuccessHandler(function(r){
+      document.body.classList.remove('busy');
+      if(r&&r.ok)return ok(r.data);
+      if(r&&r.code==='AUTH')out(r.error);
+      no(new Error(r?r.error:'ไม่ได้รับคำตอบจากระบบ'));
+    }).withFailureHandler(function(){
+      document.body.classList.remove('busy');no(new Error('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'));
+    }).api(S.token,action,payload||{});
+  });
+}
+function oops(e){toast(e.message)}
+var P={next:'M9 5l7 7-7 7',down:'M6 9l6 6 6-6',cal:'M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 10h16M8 3v4M16 3v4',pic:'M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM3 16l5-5 4 4 3-3 6 6M15.500 8.500h.01',clip:'M20 11.500l-8.500 8.500a5 5 0 01-7-7l9-9a3.500 3.500 0 015 5l-9 9a2 2 0 01-3-3l8-8',pin:'M12 21s7-6.300 7-11.500a7 7 0 10-14 0C5 14.700 12 21 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',back:'M15 5l-7 7 7 7',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',sum:'M4 19V9M10 19V5M16 19v-7M21 19H3',exp:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',dep:'M4 7h15a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1zM4 7l11-3v3M16 13h.01',mem:'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 010 6.3M17.5 14.5c2.200.8 3.500 2.900 3.500 5.500'};
+function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[n]+'"/></svg>'}
+/* โลโก้: เครื่องหมายหารที่มีเส้นกลางเป็นคลื่น */
+var LOGO='<svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#85ced1"/><g fill="#0b2c31"><circle cx="50" cy="27" r="8.500"/><circle cx="50" cy="73" r="8.500"/></g><path d="M20 53c7-9 13-9 20-3s13 6 20 0 13-6 20 3" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg>';
+
+/* ---- เข้าสู่ระบบ ---- */
+function login(msg){
+  S.page='login';S.view=null;
+  $('#head').hidden=true;document.body.classList.remove('sum');
+  app.innerHTML='<div class="login">'+LOGO+'<h1>หารกันดี</h1><p class="mute">เข้าใช้งานด้วยอีเมล Gmail ระบบจะส่งรหัส 6 หลักไปให้</p>'+
+   '<form id="f1"><label>อีเมล<input name="email" type="email" autocomplete="email" required placeholder="name@gmail.com" value="'+esc(S.email)+'"></label>'+
+   '<p class="err">'+esc(msg||'')+'</p><button class="main">ส่งรหัส</button></form><div class="or"><button type="button" data-a="code">มีโค้ดเข้าทริปจากเพื่อน</button></div></div>';
+  $('#f1').onsubmit=function(ev){ev.preventDefault();var f=this;S.email=f.email.value.trim();busy(f,call('requestCode',{email:S.email}).then(codeForm))};
+}
+/* ---- เข้าทริปด้วยโค้ด ---- */
+function codeLogin(code,msg){
+  $('#head').hidden=true;document.body.classList.remove('sum');S.page='code';S.view=null;
+  app.innerHTML='<div class="login">'+LOGO+'<h1>ใส่โค้ดเข้าทริป</h1><p class="mute">ขอโค้ด 6 ตัวจากคนจัดทริป ไม่ต้องใช้อีเมล</p><form><label>โค้ดทริป<input class="codein" name="code" required maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-234" value="'+esc(code||'')+'"></label>'+
+   '<p class="err">'+esc(msg||'')+'</p><button class="main">ต่อไป</button><button type="button" class="link" data-a="codeBack">กลับ</button></form></div>';
+  var f=$('form',app);f.code.focus();
+  f.onsubmit=function(ev){ev.preventDefault();var c=f.code.value;busy(f,call('codeInfo',{code:c}).then(function(i){route(i,c)}))};
+}
+function route(i,code){
+  if(i.state==='new')return joinForm(i,code);
+  if(i.state==='wait')return start();
+  S.tab='sum';open(i.tripId).catch(oops);
+}
+function joinForm(i,code){
+  $('#head').hidden=true;document.body.classList.remove('sum');S.page='code';S.view=null;
+  app.innerHTML='<div class="login" style="margin-top:4vh"><p class="mute">เข้าร่วมทริป</p><h1>'+esc(i.name)+'</h1><form>'+inp('ชื่อของคุณ','nm','','required maxlength="60" autocomplete="nickname" placeholder="ชื่อที่เพื่อนเรียก"')+FAM+
+   '<p class="err"></p><button class="main">ขอเข้าทริป</button><button type="button" class="link" data-a="codeBack">กลับ</button></form></div>';
+  var f=$('form',app);famInit(f,[]);f.nm.focus();window.scrollTo(0,0);
+  f.onsubmit=function(ev){ev.preventDefault();busy(f,call('join',{code:code,name:f.nm.value,people:co(f).length+1,companions:co(f)}).then(function(r){
+    if(r.token){S.token=r.token;store(r.token)}
+    C.ok=false;return r.state==='in'?open(r.tripId):home();
+  }))};
+}
+/* เปิดจากลิงก์ชวน ?j=โค้ด */
+function invited(code){
+  S.token=store();
+  call('codeInfo',{code:code}).then(function(i){
+    if(i.state==='new')return joinForm(i,code);
+    start();if(i.state==='in'){S.tab='sum';return open(i.tripId)}
+  }).catch(function(e){if(S.token){start();toast(e.message)}else codeLogin(code,e.message)});
+}
+function codeForm(){
+  app.innerHTML='<div class="login"><h1>ใส่รหัสจากอีเมล</h1><p>ถ้า <b>'+esc(S.email)+'</b> มีสิทธิ์ใช้งาน รหัสจะไปถึงภายใน 1–2 นาที</p><p class="mute">ไม่เจอให้ดูในเมลขยะ ถ้ายังไม่มี ให้ผู้ดูแลเพิ่มอีเมลของคุณก่อน</p>'+
+   '<form id="f2"><label>รหัส 6 หลัก<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>'+
+   '<p class="err"></p><div><button class="main">เข้าสู่ระบบ</button><button type="button" class="link" id="back">เปลี่ยนอีเมล / ขอรหัสใหม่</button></div></form></div>';
+  $('#f2').code.focus();$('#back').onclick=function(){login()};
+  $('#f2').onsubmit=function(ev){ev.preventDefault();busy(this,call('verifyCode',{email:S.email,code:this.code.value}).then(function(d){S.token=d.token;store(d.token);return home()}))};
+}
+function busy(form,promise){
+  var b=$$('button',form);b.forEach(function(x){x.disabled=true});var er=$('.err',form);if(er)er.textContent='';
+  return promise.catch(function(e){if(er&&er.isConnected){er.textContent=e.message}else toast(e.message)})
+   .then(function(){b.forEach(function(x){x.disabled=false})});
+}
+
+/* ---- รายการทริป ---- */
+function head(back,title){
+  $('#head').hidden=false;document.body.classList.remove('sum');
+  $('#head').innerHTML='<div>'+(back?'<button class="back" data-a="home" aria-label="กลับไปทริปทั้งหมด">'+ic('back')+'</button>':'')+'<b>'+esc(title||'')+'</b>'+
+   (back?'':(S.user.role==='admin'?'<button data-a="users">ผู้ใช้</button>':'')+'<button data-a="logout">ออก</button>')+'</div>';
+}
+function home(){
+  if(!C.ok)return call('listTrips').then(function(d){absorb(d);drawHome();covers()});
+  drawHome();covers();sync();
+  return Promise.resolve();
+}
+function sync(){
+  quiet('listTrips',{},function(d){
+    var oj=S.joins,old=S.trips,v=S.view&&d.views[S.view.trip.id],cur=S.view;
+    if(cur)d.views[cur.trip.id]=cur;
+    absorb(d);
+    if(!same([old,oj],[d.trips,d.joins])&&S.page==='home'){if(dlg.open)redraw=true;else drawHome();if(d.joins.length<oj.length&&d.trips.length>old.length)toast('คนจัดทริปรับแล้ว เปิดทริปได้เลย')}
+    if(v)fresh(v);
+  });
+}
+/* ระหว่างรอกดรับ เช็กให้เองทุก 15 วินาที (ไม่เกิน 10 นาที) */
+var polls=0;setInterval(function(){if(S.page==='home'&&S.joins.length&&!document.hidden&&!live&&polls<40){polls++;sync()}},15000);
+function absorb(d){S.user=d.user;S.trips=d.trips;S.joins=d.joins||[];C.views=d.views||{};C.ok=true;keep()}
+function covers(){
+  if(!C.got)quiet('covers',{},function(d){
+    C.got=true;if(same(d,C.covers))return;C.covers=d;keep();
+    if(S.page==='home'){if(dlg.open)redraw=true;else drawHome()}
+  },function(){});
+}
+function drawHome(){
+    S.view=null;S.page='home';redraw=false;head(false,'หารกันดี');var can=S.user.role!=='guest';
+    app.innerHTML='<h1>ทริปของคุณ</h1>'+S.joins.map(function(j){return '<div class="card pd"><b>'+esc(j.trip)+'</b> <span class="tag wait">รอกดรับ</span><p class="mute">ส่งคำขอแล้ว คนจัดทริปกดรับเมื่อไร ทริปจะขึ้นที่นี่เอง</p><div class="row"><button data-a="home">เช็กอีกครั้ง</button><button class="link del" data-a="cancelJ" data-id="'+esc(j.id)+'">ยกเลิกคำขอ</button></div></div>'}).join('')+
+     (S.joins.length&&!S.trips.length?'':S.trips.length?'<div class="trips">'+S.trips.map(function(t){
+      var cov=C.covers[t.id];
+      return '<button class="trip'+(cov?' pic':'')+'"'+(COL[t.color]?' style="--c:'+COL[t.color][0]+'"':'')+' data-a="open" data-id="'+esc(t.id)+'">'+(cov?'<img alt="" src="'+esc(cov)+'">':'')+(t.waiting||t.joins?'<span class="badge wait">'+[t.joins&&'ขอเข้า '+t.joins,t.waiting&&'รอยืนยัน '+t.waiting].filter(Boolean).join(' · ')+'</span>':'')+'<b>'+esc(t.name)+'</b><span class="mute">'+esc([t.people+' คน',t.province||day(t.startDate||t.endDate)].filter(Boolean).join(' · '))+'</span></button>'}).join('')+
+      (can?'<button class="trip new" data-a="newTrip">'+ic('plus')+'<span>สร้างทริป</span></button>':'')+'</div>'
+     :'<div class="empty">'+LOGO+'<p><b>ยังไม่มีทริป</b></p>'+(can?'<p class="mute">สร้างทริปแรก แล้วเพิ่มเพื่อนที่ไปด้วยกัน</p><p style="margin-top:16px"><button class="main" data-a="newTrip">สร้างทริป</button></p>':'')+'</div>')+
+     '<p style="text-align:center;margin-top:18px"><button class="link" data-a="code">ใส่โค้ดเข้าทริป</button> <button class="link" data-a="install">เพิ่มแอปไว้หน้าจอมือถือ</button></p>';
+}
+function install(){
+  dlg.innerHTML='<div class="sheet"><div class="top"><h2>เพิ่มไว้หน้าจอมือถือ</h2><button type="button" data-a="close" aria-label="ปิด">'+ic('x')+'</button></div>'+
+   '<h3>iPhone</h3><ol><li>เปิดแอปนี้ใน Safari</li><li>แตะปุ่มแชร์</li><li>เลือก “เพิ่มไปยังหน้าจอโฮม”</li></ol>'+
+   '<h3>Android</h3><ol><li>เปิดแอปนี้ใน Chrome</li><li>แตะเมนู ⋮ มุมขวาบน</li><li>เลือก “เพิ่มลงในหน้าจอหลัก”</li></ol><p class="mute">ถ้าเปิดจาก LINE ให้เลือกเปิดในเบราว์เซอร์ก่อน</p></div>';
+  dlg.showModal();
+}
+
+/* ---- หน้าทริป ---- */
+function show(v){
+  nxt=null;S.page='trip';
+  if(!S.shared&&C.views[v.trip.id]!==v){
+    var e=S.trips.filter(function(x){return x.id===v.trip.id})[0];if(!e){e={id:v.trip.id};S.trips.unshift(e)}
+    ['name','startDate','endDate','color','province'].forEach(function(k){e[k]=v.trip[k]});e.people=heads(v.members);e.waiting=v.canManage?v.transfers.length:0;e.joins=v.joins.length;
+    S.user=v.user;C.views[v.trip.id]=v;keep();
+  }
+  S.view=v;var t=v.trip,sum=S.shared||S.tab==='sum',T=[['sum','สรุป'],['exp','ค่าใช้จ่าย'],['dep','เงินที่เก็บ'],['mem','สมาชิก']];
+  if(!S.shared){S.user=v.user;head(true,sum?'':t.name)}
+  document.body.classList.toggle('sum',!!sum);
+  app.innerHTML=(sum?hero(v):'<h1>'+T.filter(function(x){return x[0]===S.tab})[0][1]+'</h1>')+'<section>'+(S.shared?tabSum:{sum:tabSum,exp:tabExp,dep:tabDep,mem:tabMem}[S.tab])(v)+'</section>'+
+   (S.shared?'':'<nav class="tabs" aria-label="เมนูทริป">'+T.map(function(x,i){return (i===2?'<button class="fab" data-a="fab" aria-label="เพิ่มค่าใช้จ่าย">'+ic('plus')+'</button>':'')+'<button data-a="tab" data-id="'+x[0]+'"'+(S.tab===x[0]?' aria-current="page"':'')+'>'+ic(x[0])+x[1]+'</button>'}).join('')+'</nav>');
+}
+/* ---- ช่วงเก็บเงินก่อนเที่ยว ---- */
+function groupsR(v,r){
+  var o={};r.people.forEach(function(p){o[p.id]=p});
+  return groups(v).map(function(g){return {name:g.name,isGroup:g.isGroup,people:g.people,net:-Math.round(add(g.people,function(x){var p=o[x.m.id];return Math.max(p.owe-p.paid,0)})*100)/100,owe:add(g.people,function(x){return o[x.m.id].owe})}});
+}
+function paidR(r){return add(r.people,function(p){return p.paid})}
+function oweR(r){return add(r.people,function(p){return p.owe})}
+function heroC(v,m){
+  if(!v.rounds.length)return '<p class="lab">ช่วงเก็บเงินก่อนเที่ยว</p><p>ยังไม่ได้ตั้งยอดเก็บเงิน</p>';
+  if(m){
+    var i=groups(v).map(function(x){return x.people[0].m.id}).indexOf(m.people[0].m.id);
+    for(var k=0;k<v.rounds.length;k++){
+      var r=v.rounds[k],g=groupsR(v,r)[i];
+      if(g.net<0)return '<p class="lab">'+esc(r.name)+(pend(v,g,r.id)?' แจ้งโอนแล้ว รอยืนยัน':' ที่คุณต้องจ่าย')+'</p><p class="big">'+baht(-g.net)+'</p>'+(r.due?'<p>ภายใน '+esc(day(r.due))+'</p>':'')+(v.trip.payTo&&!pend(v,g,r.id)?'<div class="row"><button class="main" data-a="pay" data-id="'+i+'|'+esc(r.id)+'">โอนเงิน</button></div>':'');
+    }
+    return '<p class="lab">คุณจ่ายครบทุกรอบแล้ว</p><p class="big">'+baht(add(v.rounds,function(r){return groupsR(v,r)[i].owe}))+'</p>';
+  }
+  return '<p class="lab">เก็บเงินได้แล้ว</p><p class="big">'+baht(add(v.rounds,paidR))+'</p><p>จาก '+baht(add(v.rounds,oweR))+' บาท</p>';
+}
+function collect(v){
+  var left=v.rounds.some(function(r){return groupsR(v,r).some(function(g){return g.net<0})}),n=v.rounds.length;
+  return (v.trip.note?'<p>'+esc(v.trip.note)+'</p>':'')+
+   v.members.filter(function(m){return m.isMe}).map(function(m){return '<div class="card item"><div>'+esc(m.name)+' มาทริปนี้ <b>'+m.people+' คน</b>'+(withWho(m)?'<br><span class="mute">'+esc(withWho(m))+'</span>':'')+'</div><button data-a="people" data-id="'+esc(m.id)+'">แก้คนที่มาด้วย</button></div>'}).join('')+
+   confirmBox(v)+payBox(v,left?[{net:-1}]:[])+v.rounds.map(function(r){return roundBox(v,r)}).join('')+
+   (n?'':'<div class="empty"><p><b>ยังไม่ได้ตั้งยอดเก็บเงิน</b></p><p class="mute">'+(v.canManage?'เริ่มจากมัดจำรอบแรก แล้วค่อยเพิ่มรอบ 2 เก็บส่วนที่เหลือ':'รอคนจัดทริปตั้งยอดเก็บเงิน')+'</p></div>')+
+   (v.canManage?'<p style="margin-top:18px"><button'+(n?'':' class="main"')+' style="width:100%;min-height:52px" data-a="round">'+(n?'เพิ่มรอบ '+(n+1):'ตั้งยอดมัดจำ รอบ 1')+'</button></p>'+
+    '<h2>จบทริปแล้ว?</h2><p class="mute">เปลี่ยนไปหน้าสรุป เพื่อดูว่าใครต้องจ่ายเพิ่ม ใครได้เงินคืน ระหว่างนี้บันทึกค่าใช้จ่ายไว้ก่อนได้</p><p><button data-a="stage" data-id="settle">จบทริป สรุปยอด</button></p>'+share(v):'');
+}
+function roundBox(v,r){
+  var G=groupsR(v,r),wait=[],un=[],ok=[],late=r.due&&r.due<today();
+  G.forEach(function(g,i){g.i=i;(g.net===0?ok:pend(v,g,r.id)?wait:un).push(g)});
+  function line(g){return '<div class="item"><div><b>'+esc(g.name)+'</b>'+nx(heads(g.people.map(function(x){return x.m})))+(g.isGroup?'<br><span class="mute">'+esc(g.people.map(function(x){return x.m.name}).join(', '))+'</span>':'')+'</div><div class="act">'+
+    (g.net===0?'<span class="tag get">จ่ายแล้ว '+baht(g.owe)+'</span>':pend(v,g,r.id)?'<span class="tag wait">รอยืนยัน '+baht(-g.net)+'</span>':'<span class="tag pay">'+baht(-g.net)+'</span>'+(v.trip.payTo?'<button data-a="pay" data-id="'+g.i+'|'+esc(r.id)+'">โอนเงิน</button>':v.canManage?'<button data-a="payRound" data-r="'+esc(r.id)+'" data-id="'+esc(g.people.map(function(x){return x.m.id}).join(','))+'">รับเงินแล้ว</button>':''))+'</div></div>'}
+  var all=oweR(r),got=paidR(r);
+  return '<div class="rh"><h2>'+esc(r.name)+'</h2>'+(v.canManage?'<button class="link" data-a="round" data-id="'+esc(r.id)+'">แก้ไข</button>':'')+'</div><p class="mute">คนละ '+baht(r.amount)+' บาท'+(r.due?' ภายใน '+esc(day(r.due))+(late&&un.length?' (เลยกำหนดแล้ว)':''):'')+'</p>'+
+   '<div class="pg"><i style="width:'+Math.min(100,all?got/all*100:0)+'%"></i></div><p class="mute">เก็บแล้ว '+baht(got)+' จาก '+baht(all)+' บาท</p>'+
+   (un.length?'<h3>ยังไม่จ่าย <span class="mute">'+un.length+' รายชื่อ</span></h3><div class="card list">'+un.map(line).join('')+'</div>':'')+
+   (wait.length?'<h3>รอยืนยัน <span class="mute">'+wait.length+' รายชื่อ</span></h3><div class="card list">'+wait.map(line).join('')+'</div>':'')+
+   (ok.length?'<details class="card done"><summary>จ่ายแล้ว '+ok.length+' รายชื่อ</summary><div class="list">'+ok.map(line).join('')+'</div></details>':'');
+}
+function roundForm(id){
+  var v=S.view,r=v.rounds.filter(function(x){return x.id===id})[0],n=v.rounds.length+1,h=heads(v.members);
+  var f=form(r?'แก้ไขรอบเก็บเงิน':'ตั้งยอดเก็บเงิน รอบ '+n,inp('ชื่อรอบ','nm',r?r.name:n===1?'มัดจำ รอบ 1':n===2?'ส่วนที่เหลือ รอบ 2':'รอบ '+n,'required maxlength="60"')+
+   inp('เก็บคนละ (บาท)','amt',r&&r.amount,'type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" required style="font-size:26px;font-weight:600"')+'<p class="mute" id="rt"></p>'+inp('จ่ายภายใน (ไม่บังคับ)','due',r&&r.due,'type="date"'),
+   function(f){return call('saveRound',{tripId:tid(),id:id,name:f.nm.value,amount:f.amt.value,due:f.due.value})},
+   id&&function(){return call('deleteRound',{tripId:tid(),id:id})});
+  f.amt.oninput=function(){$('#rt',f).textContent=+f.amt.value?'รวม '+h+' คน จะเก็บได้ '+baht(f.amt.value*h)+' บาท':'ชื่อที่มาหลายคน ระบบคูณจำนวนคนให้'};f.amt.oninput();
+}
+function maps(t){
+  var a=[t.place,t.province].filter(Boolean);
+  return a.length?'<div class="loc"><span>'+esc(a.join(', '))+'</span><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(a.join(' '))+'">'+ic('pin')+'เปิด Maps</a></div>':'';
+}
+function album(v){
+  var u=v.trip.album,ok=/^https:\/\//.test(u||'');
+  if(ok)return '<div class="alb"><a target="_blank" rel="noopener" href="'+esc(u)+'">'+ic('pic')+'อัลบั้มรูป</a>'+(v.canManage?'<button class="link" data-a="album">แก้ลิงก์</button>':'')+'</div>';
+  return v.canManage?'<div class="alb"><button class="add" data-a="album">'+ic('pic')+'เพิ่มอัลบั้มรูป</button></div>':'';
+}
+function albumForm(){
+  var u=S.view.trip.album;
+  form('อัลบั้มรูปของทริป','<ol class="how"><li>เปิด <a target="_blank" rel="noopener" href="https://photos.google.com/albums">Google Photos</a> แล้วสร้างอัลบั้มใหม่</li><li>กดแชร์ แล้วเปิดให้คนอื่นเพิ่มรูปได้ (ทำงานร่วมกัน)</li><li>คัดลอกลิงก์อัลบั้มมาวางตรงนี้</li></ol>'+inp('ลิงก์อัลบั้ม','url',u,'type="url" inputmode="url" pattern="https://.*" title="ลิงก์ต้องขึ้นต้นด้วย https://" maxlength="500" placeholder="https://photos.app.goo.gl/..." required')+'<p class="mute">ใช้ลิงก์โฟลเดอร์ Google Drive หรือ iCloud ก็ได้ ทุกคนที่เปิดทริปนี้หรือมีลิงก์สรุปจะเห็นปุ่มอัลบั้ม</p>',
+   function(f){return call('setAlbum',{tripId:tid(),url:f.url.value})},u&&function(){return call('setAlbum',{tripId:tid(),url:''})});
+}
+function hero(v){
+  var t=v.trip,g=groups(v),m=g.filter(function(x){return x.people.some(function(p){return p.m.isMe})})[0],n=m?m.net:0;
+  return '<div class="hero"'+(S.shared?' style="padding-top:22px"':'')+'><h1>'+esc(t.name)+'</h1><p>'+esc([days(t),heads(v.members)+' คน'].filter(Boolean).join(' · '))+'</p>'+maps(t)+album(v)+
+   (v.stage==='collect'?heroC(v,m):m&&n?'<p class="lab">'+(n<0?(pend(v,m)?'แจ้งโอนแล้ว รอคนจัดทริปยืนยัน':'คุณต้องจ่ายเพิ่ม'):'คุณได้เงินคืน')+'</p><p class="big">'+baht(Math.abs(n))+'</p><p>ทั้งทริปใช้ไป '+baht(v.summary.total)+' บาท</p><div class="row">'+act(v,m)+'</div>'
+    :'<p class="lab">ทั้งทริปใช้ไป</p><p class="big">'+baht(v.summary.total)+'</p>'+(m?'<p>ยอดของคุณเรียบร้อยแล้ว</p>':''))+'</div>';
+}
+function heads(l){return l.reduce(function(s,m){return s+m.people},0)}
+function nx(n){return n>1?' ×'+n+' คน':''}
+function withWho(m){var c=m.companions,r=m.people-1-c.length;return c.length?'มากับ '+c.join(', ')+(r>0?' และอีก '+r+' คน':''):''}
+function nameOf(id){if(id==='FUND')return 'กองกลาง';var m=S.view.members.filter(function(x){return x.id===id})[0];return m?m.name:'?'}
+function tag(n){return n>0?'<span class="tag get">ได้คืน '+baht(n)+'</span>':n<0?'<span class="tag pay">จ่ายเพิ่ม '+baht(-n)+'</span>':'<span class="tag zero">เรียบร้อย</span>'}
+function pend(v,g,rid){return v.transfers.filter(function(t){return (!rid||t.round===rid)&&g.people.some(function(x){return t.memberIds.indexOf(x.m.id)>=0})})[0]}
+function tagG(v,g){return g.net<0&&pend(v,g)?'<span class="tag wait">รอยืนยัน '+baht(-g.net)+'</span>':tag(g.net)}
+function groups(v){
+  var map={},out=[];
+  v.members.forEach(function(m,i){
+    var p=v.summary.people[i],k=m.group?'g:'+m.group:'m:'+m.id;
+    if(!map[k]){map[k]={name:m.group||m.name,isGroup:!!m.group,people:[],net:0};out.push(map[k])}
+    map[k].people.push({m:m,p:p});map[k].net=Math.round((map[k].net+p.balance)*100)/100;
+  });return out;
+}
+function add(a,f){return a.reduce(function(s,x){return s+f(x)},0)}
+function tr(a,b,c){return '<tr'+(c?' class="'+c+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>'}
+function byCat(items){var m={},o=[];items.forEach(function(i){var c=i.category||'อื่นๆ';if(!m[c]){m[c]={name:c,items:[],total:0};o.push(m[c])}m[c].items.push(i);m[c].total+=i.amount});return o}
+
+/* หน้าสรุปหน้าเดียว: 1) ใครจ่าย/ได้คืน 2) เงินใช้ไปกับอะไร 3) เงินกองกลางไปไหน */
+function tabSum(v){
+  if(!v.members.length)return '<p>เริ่มจากเพิ่มสมาชิกในแท็บ “สมาชิก”</p>';
+  var g=groups(v);
+  if(v.stage==='collect')return collect(v);
+  return (v.trip.note?'<p>'+esc(v.trip.note)+'</p>':'')+
+   v.members.filter(function(m){return m.isMe}).map(function(m){return '<div class="card item"><div>'+esc(m.name)+' มาทริปนี้ <b>'+m.people+' คน</b>'+(withWho(m)?'<br><span class="mute">'+esc(withWho(m))+'</span>':'')+'</div><button data-a="people" data-id="'+esc(m.id)+'">แก้คนที่มาด้วย</button></div>'}).join('')+
+   confirmBox(v)+
+   '<h2>ใครต้องจ่าย ใครได้คืน</h2><p class="mute">เอาเงินที่แต่ละคนจ่ายมาแล้ว ลบด้วยส่วนที่ต้องจ่าย แตะที่ชื่อเพื่อดูรายละเอียด</p>'+payBox(v,g)+
+   [['ต้องจ่ายเพิ่ม',function(n){return n<0}],['ได้เงินคืน',function(n){return n>0}],['เรียบร้อยแล้ว',function(n){return n===0}]].map(function(k){
+    var l=g.filter(function(x){return k[1](x.net)}),s=Math.abs(add(l,function(x){return x.net}));
+    return l.length?'<h3>'+k[0]+' <span class="mute">'+l.length+' รายชื่อ'+(s?' รวม '+baht(s)+' บาท':'')+'</span></h3><div class="card list">'+l.map(function(x){return person(v,x)}).join('')+'</div>':''}).join('')+
+   '<h2>เงินใช้ไปกับอะไร</h2>'+spent(v)+'<h2>เงินกองกลางไปไหน</h2>'+fund(v,g)+(v.canManage?'<p style="margin-top:18px"><button class="link" data-a="stage" data-id="collect">กลับไปช่วงเก็บเงินก่อนเที่ยว</button></p>'+share(v):'');
+}
+function person(v,g){
+  var paid=add(g.people,function(x){return x.p.deposit+x.p.advance}),owe=add(g.people,function(x){return x.p.share}),open=g.people.some(function(x){return x.p.balance!==0});
+  return '<details><summary class="item"><div><b>'+esc(g.name)+'</b>'+nx(heads(g.people.map(function(x){return x.m})))+'<br><span class="mute">'+(g.isGroup?esc(g.people.map(function(x){return x.m.name}).join(', '))+'<br>':'')+g.people.map(function(x){return withWho(x.m)}).filter(Boolean).map(function(s){return esc(s)+'<br>'}).join('')+'ต้องจ่าย '+baht(owe)+'<br>จ่ายแล้ว '+baht(paid)+'</span></div>'+'<div class="act">'+tagG(v,g)+act(v,g)+'</div></summary><div class="more">'+
+   g.people.map(function(x){var p=x.p;return '<table>'+(g.isGroup?tr('<b>'+esc(x.m.name)+'</b>'+nx(x.m.people),''):'')+
+    byCat(p.items).map(function(c){return tr(esc(c.name),baht(c.total))}).join('')+tr('รวมส่วนที่ต้องจ่าย',baht(p.share),'sum')+
+    tr('จ่ายเข้ากองกลางแล้ว',baht(p.deposit))+(p.advance?tr('ออกเงินซื้อของให้ก่อน',baht(p.advance)):'')+tr('รวมที่จ่ายแล้ว',baht(p.deposit+p.advance),'sum')+
+    tr(p.balance<0?'จ่ายขาดไป จึงต้องจ่ายเพิ่ม':p.balance>0?'จ่ายเกินมา จึงได้คืน':'พอดี',baht(Math.abs(p.balance)),'sum')+'</table>'}).join('')+
+   (v.canManage&&open&&!pend(v,g)?'<button data-a="settle" data-id="'+esc(g.people.map(function(x){return x.m.id}).join(','))+'">'+(g.net<0?'บันทึกว่ารับเงินแล้ว':g.net>0?'บันทึกว่าคืนเงินแล้ว':'บันทึกว่าเคลียร์แล้ว')+'</button>':'')+'</div></details>';
+}
+/* ---- โอนเงิน ---- */
+var BANKS=['กสิกรไทย','ไทยพาณิชย์','กรุงเทพ','กรุงไทย','กรุงศรีอยุธยา','ทีเอ็มบีธนชาต','ออมสิน','ธ.ก.ส.','ธอส.','เกียรตินาคินภัทร','ซีไอเอ็มบี ไทย','ยูโอบี','แลนด์ แอนด์ เฮ้าส์','ทิสโก้','ไอซีบีซี ไทย','อิสลามแห่งประเทศไทย','อื่นๆ'];
+function payee(g){var x=g.people.filter(function(p){return p.m.payTo})[0];return x&&x.m}
+function act(v,g){
+  var i=groups(v).map(function(x){return x.people[0].m.id}).indexOf(g.people[0].m.id);
+  if(g.net<0)return pend(v,g)?'':v.trip.payTo?'<button'+(S.view===v&&g.people.some(function(p){return p.m.isMe})?' class="main"':'')+' data-a="pay" data-id="'+i+'">โอนเงิน</button>':'';
+  if(g.net===0)return '';
+  var to=payee(g),me=g.people.filter(function(p){return p.m.isMe})[0],edit=to||(me||g.people[0]).m;
+  if(!v.canManage&&!me)return '';
+  return (v.canManage&&to?'<button class="main" data-a="pay" data-id="'+i+'">โอนคืน</button>':'')+
+   '<button'+(to?' class="link"':'')+' data-a="payTo" data-id="'+esc(edit.id)+'">'+(to?'แก้บัญชี':'ใส่บัญชีรับเงิน')+'</button>';
+}
+function payBox(v,g){
+  if(!g.some(function(x){return x.net<0}))return '';
+  var t=v.trip.payTo;
+  if(!v.canManage)return t?'':'<p class="mute">ปุ่มโอนเงินจะขึ้นเมื่อคนจัดทริปใส่บัญชีรับเงินแล้ว</p>';
+  return '<div class="card item"><div><b>บัญชีรับเงินของคนจัดทริป</b><br><span class="mute">'+(t?esc([t.name,t.pp&&'พร้อมเพย์ '+t.pp,t.acc&&t.bank+' '+t.acc].filter(Boolean).join(' · ')):'ใส่แล้วเพื่อนจะกดปุ่มโอนเงินได้')+'</span></div><button'+(t?'':' class="main"')+' data-a="payTo">'+(t?'แก้':'ใส่บัญชี')+'</button></div>';
+}
+function payForm(id){
+  var v=S.view,m=id&&v.members.filter(function(x){return x.id===id})[0],p=(m?m.payTo:v.trip.payTo)||{};
+  form(m?'บัญชีรับเงินคืนของ '+m.name:'บัญชีรับเงินของคนจัดทริป',
+   '<p class="mute">'+(m?'เห็นเฉพาะเจ้าของบัญชีกับคนจัดทริป':'ทุกคนที่เปิดดูทริปนี้หรือมีลิงก์สรุปจะเห็น')+' ใส่พร้อมเพย์หรือบัญชีธนาคารอย่างใดอย่างหนึ่งก็ได้</p>'+
+   inp('พร้อมเพย์ (เบอร์มือถือ)','pp',p.pp,'inputmode="numeric" maxlength="14" placeholder="08x-xxx-xxxx"')+
+   '<label>ธนาคาร<select name="bank"><option value="">ไม่ใช้บัญชีธนาคาร</option>'+BANKS.map(function(b){return '<option'+(b===p.bank?' selected':'')+'>'+b+'</option>'}).join('')+'</select></label>'+
+   inp('เลขบัญชี','acc',p.acc,'inputmode="numeric" maxlength="20"')+inp('ชื่อบัญชี','nm',p.name,'maxlength="80" autocomplete="name"'),
+   function(f){return call('setPayTo',{tripId:tid(),id:id||'',payTo:{pp:f.pp.value,bank:f.bank.value,acc:f.acc.value,name:f.nm.value}})},
+   p.name&&function(){return call('setPayTo',{tripId:tid(),id:id||'',payTo:{}})});
+}
+/* ข้อความ QR พร้อมเพย์มาตรฐาน EMVCo พร้อมยอดเงิน */
+function ppPayload(phone,amount){
+  function f(id,s){return id+('0'+s.length).slice(-2)+s}
+  var s=f('00','01')+f('01','12')+f('29',f('00','A000000677010111')+f('01','0066'+phone.slice(1)))+f('58','TH')+f('53','764')+f('54',amount.toFixed(2))+'6304',c=0xFFFF;
+  for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}
+  return s+('000'+c.toString(16).toUpperCase()).slice(-4);
+}
+/* รายการแจ้งโอนที่รอคนจัดทริปยืนยัน */
+function who(t){return groups(S.view).filter(function(g){return g.people.some(function(x){return t.memberIds.indexOf(x.m.id)>=0})}).map(function(g){return g.name}).join(' + ')}
+function roundOf(t){return S.view.rounds.filter(function(r){return r.id===t.round})[0]}
+function cfBtns(t){return '<div class="row"><button type="button" class="main" data-a="confirmT" data-id="'+esc(t.id)+'">ยืนยันรับเงิน</button><button type="button" class="link del" data-a="rejectT" data-id="'+esc(t.id)+'">ยังไม่ได้รับ</button></div>'}
+/* ---- คนขอเข้าทริป (คนจัดทริปเห็นเท่านั้น) ---- */
+function joinBox(v){
+  return v.joins.length?'<h2>ขอเข้าทริป</h2><p class="mute">รับเฉพาะคนที่คุณรู้จัก รับแล้วเขาจะเห็นยอดเงินของทุกคนในทริป</p><div class="card list">'+v.joins.map(function(j){
+    return '<div class="cf"><b>'+esc(j.name)+'</b>'+nx(j.people)+(j.companions.length?'<br><span class="mute">มากับ '+esc(j.companions.join(', '))+'</span>':'')+'<div class="row"><button class="main" data-a="acceptJ" data-id="'+esc(j.id)+'">รับเข้าทริป</button><button class="link del" data-a="rejectJ" data-id="'+esc(j.id)+'">ไม่รับ</button></div></div>'}).join('')+'</div>':'';
+}
+function acceptDlg(id){
+  var v=S.view,j=v.joins.filter(function(x){return x.id===id})[0];if(!j)return;
+  if(!v.members.length)return call('acceptJoin',{tripId:tid(),id:id}).then(function(r){show(r);toast('รับ '+j.name+' แล้ว')}).catch(oops);
+  var hit=v.members.filter(function(m){return m.name.toLowerCase()===j.name.toLowerCase()})[0];
+  var f=form('รับ '+j.name+' เข้าทริป','<label>คนนี้คือใครในทริป<select name="mem"><option value="">เพิ่มเป็นคนใหม่</option>'+v.members.map(function(m){return '<option value="'+esc(m.id)+'"'+(m===hit?' selected':'')+'>'+esc(m.name)+(m.devices?' (เข้าแอปแล้ว)':'')+'</option>'}).join('')+'</select></label><p class="mute">ถ้าคุณใส่ชื่อเขาไว้ก่อนแล้ว ให้เลือกชื่อนั้น จะได้ไม่นับซ้ำ</p><div id="fam2"></div>',
+   function(f){return call('acceptJoin',{tripId:tid(),id:id,memberId:f.mem.value,family:!!(f.fam&&f.fam.checked)}).then(function(r){toast('รับ '+j.name+' แล้ว');return r})});
+  $('.foot .main',f).textContent='รับเข้าทริป';
+  function draw(){
+    var m=v.members.filter(function(x){return x.id===f.mem.value})[0],diff=m&&(m.people!==j.people||!same(m.companions,j.companions));
+    $('#fam2',f).innerHTML=diff?'<div class="checks"><label><input type="checkbox" name="fam"'+(v.stage==='collect'&&m.people===1?' checked':'')+'><span>ใช้จำนวนคนที่เขากรอก: '+j.people+' คน (เดิม '+m.people+' คน) ยอดของทุกคนจะคำนวณใหม่</span></label></div>':'';
+  }
+  f.mem.onchange=draw;draw();
+}
+function fmtCode(c){return c.slice(0,3)+'-'+c.slice(3)}
+function codeBox(v){
+  return '<h2>ชวนเพื่อนเข้าทริป</h2>'+(v.code?'<p class="mute">ส่งโค้ดนี้ให้เพื่อน เขากรอกชื่อตัวเองกับครอบครัว แล้วคุณกดรับ</p><p class="code">'+esc(fmtCode(v.code))+'</p><p class="row"><button class="main" data-a="copyCode">คัดลอกข้อความชวน</button><button class="link" data-a="newCode">ออกโค้ดใหม่</button><button class="link del" data-a="offCode">ปิดโค้ด</button></p>':
+   '<p class="mute">เพื่อนใช้โค้ดแทนอีเมล กรอกชื่อตัวเองกับครอบครัว แล้วรอคุณกดรับ</p><p><button data-a="onCode">ออกโค้ดเข้าทริป</button></p>');
+}
+function setCode(on,msg){call('setCode',{tripId:tid(),on:on}).then(function(v){show(v);toast(msg)}).catch(oops)}
+function confirmBox(v){
+  if(!v.canManage)return '';
+  if(!v.transfers.length)return joinBox(v);
+  return joinBox(v)+'<h2>รอคุณยืนยัน</h2><p class="mute">เช็กเงินเข้าบัญชีก่อนกดยืนยัน</p><div class="card list">'+v.transfers.map(function(t){
+    return '<div class="cf"><div class="item" style="padding:0"><div><b>'+esc(who(t))+'</b><br><span class="mute">แจ้งว่าโอนแล้ว'+(roundOf(t)?' '+esc(roundOf(t).name):'')+'</span></div><div class="num">'+baht(t.amount)+'</div></div>'+
+     (t.slip?'<div class="row"><button type="button" data-a="slip" data-id="'+esc(t.id)+'">ดูสลิป</button></div>':'<p class="mute">ไม่ได้แนบสลิป</p>')+cfBtns(t)+'</div>'}).join('')+'</div>';
+}
+function slipDlg(id){
+  var t=S.view.transfers.filter(function(x){return x.id===id})[0];
+  call('getSlip',{tripId:tid(),id:id}).then(function(d){
+    dlg.innerHTML='<div class="sheet"><div class="top"><h2>สลิป'+(t?' '+esc(who(t)):'')+'</h2><button type="button" data-a="close" aria-label="ปิด">'+ic('x')+'</button></div>'+(t?'<p class="amt">'+baht(t.amount)+' บาท</p>':'')+'<img class="bill" alt="สลิปโอนเงิน" src="'+esc(d.image)+'">'+(t?cfBtns(t):'')+'</div>';
+    if(!dlg.open)dlg.showModal();
+  }).catch(oops);
+}
+function after(action,id,msg){call(action,{tripId:tid(),id:id}).then(function(v){if(dlg.open)dlg.close();show(v);toast(msg)}).catch(function(e){if(dlg.open)dlg.close();oops(e)})}
+function payDlg(i){
+  var q0=String(i).split('|'),rid=q0[1]||'',v=S.view,r=v.rounds.filter(function(x){return x.id===rid})[0],G=r?groupsR(v,r):groups(v),g=G[+q0[0]],back=g.net>0,m=back&&payee(g),t=back?m.payTo:v.trip.payTo,slip,
+   others=back?[]:G.filter(function(x){return x!==g&&x.net<0&&!pend(v,x,rid)}),sel=[g];
+  function sum(){return Math.round(Math.abs(add(sel,function(x){return x.net}))*100)/100}
+  function ids(){return [].concat.apply([],sel.map(function(x){return x.people.map(function(p){return p.m.id})}))}
+  function row(k,s,raw){return '<div class="item"><div><span class="mute">'+k+'</span><br><b>'+esc(s)+'</b></div><button type="button" data-a="clip" data-id="'+esc(raw)+'">คัดลอก</button></div>'}
+  dlg.innerHTML='<div class="sheet"><div class="top"><h2 id="pt"></h2><button type="button" data-a="close" aria-label="ปิด">'+ic('x')+'</button></div>'+
+   '<p class="amt" id="pa"></p>'+(others.length?'<details class="join"><summary>'+ic('plus')+'รวมยอดของคนอื่น</summary><p class="mute">มาเป็นคู่หรือครอบครัว เลือกชื่อแล้วโอนทีเดียว</p><div class="checks">'+others.map(function(x,n){return '<label><input type="checkbox" value="'+n+'">'+esc(x.name)+'<span class="num">'+baht(-x.net)+'</span></label>'}).join('')+'</div></details>':'')+
+   '<div id="pb"></div><p>ชื่อบัญชี <b>'+esc(t.name)+'</b><br><span class="mute">เช็กชื่อผู้รับในแอปธนาคารให้ตรงก่อนกดยืนยัน</span></p>'+
+   (back||v.canManage?'':'<label>สลิป (ไม่บังคับ)</label><div class="cov"></div>')+'<p class="err"></p>'+
+   (v.canManage?'<div class="row foot"><button type="button" class="main" data-r="'+esc(rid)+'" data-a="'+(r?'payRound':'settle')+'">'+(back?'บันทึกว่าคืนเงินแล้ว':'บันทึกว่ารับเงินแล้ว')+'</button></div>':back?'':'<div class="row foot"><button type="button" class="main" id="nt">แจ้งว่าโอนแล้ว</button></div>')+'</div>';
+  function draw(){
+    var a=sum(),img='',nm=sel.map(function(x){return x.name}).join(' + ');
+    if(t.pp&&window.qrcode)try{var q=qrcode(0,'M');q.addData(ppPayload(t.pp,a));q.make();img='<img class="qr" alt="QR พร้อมเพย์ '+baht(a)+' บาท" src="'+q.createDataURL(6,24)+'"><p class="mute" style="text-align:center">สแกน หรือกดค้างที่รูปเพื่อบันทึก แล้วเปิดในแอปธนาคาร</p>'}catch(e){}
+    $('#pt',dlg).textContent=back?'โอนคืนให้ '+nm:nm+(r?' จ่าย'+r.name:' โอนให้คนจัดทริป');
+    $('#pa',dlg).textContent=baht(a)+' บาท';
+    $('#pb',dlg).innerHTML=img+(t.pp?row('พร้อมเพย์',t.pp,t.pp):'')+(t.acc?row(t.bank,t.acc,t.acc):'')+row('ยอดเงิน',baht(a),a.toFixed(2));
+    var s=$('.foot [data-r]',dlg);if(s)s.dataset.id=ids().join(',');
+  }
+  function drawSlip(){
+    var c=$('.cov',dlg);if(!c)return;
+    c.innerHTML=(slip?'<img class="b" alt="สลิปที่เลือก" src="'+esc(slip)+'">':'')+'<label class="file">'+ic('clip')+(slip?'เปลี่ยนรูป':'แนบสลิป')+'<input type="file" accept="image/*" aria-label="แนบสลิป"></label>'+(slip?'<button type="button" class="link del">เอาออก</button>':'');
+    $('input',c).onchange=function(){var x=this.files[0];if(x)shrink(x,true).then(function(u){slip=u;drawSlip()}).catch(function(e){$('.err',dlg).textContent=e.message})};
+    if(slip)$('button',c).onclick=function(){slip='';drawSlip()};
+  }
+  $$('.checks input',dlg).forEach(function(x){x.onchange=function(){sel=[g].concat($$('.checks input:checked',dlg).map(function(y){return others[+y.value]}));draw()}});
+  var nt=$('#nt',dlg);
+  if(nt)nt.onclick=function(){
+    var p={round:rid,memberIds:ids(),amount:sum(),slip:slip||''};if(S.shared)p.key=S.key;else p.tripId=tid();
+    busy($('.sheet',dlg),call(S.shared?'sharedNotify':'notify',p).then(function(r){dlg.close();show(r);toast('แจ้งแล้ว รอคนจัดทริปยืนยัน')}));
+  };
+  draw();drawSlip();dlg.showModal();
+}
+function spent(v){
+  var n=v.members.length;
+  function ids(e){return e.mode==='all'?v.members.map(function(m){return m.id}):v.members.map(function(m){return m.id}).filter(function(i){return e.shares[i]})}
+  function wt(e,i){return e.mode==='all'?v.members.filter(function(m){return m.id===i})[0].people:e.shares[i]}
+  function split(a,e){var l=ids(e),c=add(l,function(i){return wt(e,i)});return e.mode==='custom'?'แบ่งตามยอดที่กำหนดรายคน ('+l.length+' รายชื่อ)':baht(a)+' ÷ '+c+' คน = <span class="eq">คนละ '+baht(a/c)+'</span>'+(l.length<n?'<br>'+esc(l.map(function(i){return nameOf(i)+nx(wt(e,i))}).join(', ')):'')}
+  return '<div class="card box"><table>'+byCat(v.expenses).map(function(c){
+    var k=c.items.map(function(e){return e.mode==='custom'?'c'+e.id:ids(e).map(function(i){return i+':'+wt(e,i)}).join()}),same=k.every(function(x){return x===k[0]});
+    return tr(esc(c.name),baht(c.total),'head')+c.items.map(function(e){
+      return tr(esc(e.title)+(e.amount<0?' <b>(ช่วยลดยอด)</b>':'')+(e.payer!=='FUND'?' · '+esc(nameOf(e.payer))+(e.amount<0?' ถือเงินไว้':' ออกให้ก่อน'):'')+(same?'':'<br>'+split(e.amount,e)),baht(e.amount),'mute')}).join('')+
+     (same?'<tr><td colspan="2" style="text-align:left;white-space:normal">'+split(c.total,c.items[0])+'</td></tr>':'')}).join('')+tr('รวมทั้งทริป',baht(v.summary.total),'sum')+'</table></div>';
+}
+function fund(v,g){
+  var d=v.deposits,f=v.expenses.filter(function(e){return e.payer==='FUND'}),adv=v.expenses.filter(function(e){return e.payer!=='FUND'&&e.amount>0});
+  var back=add(d,function(x){return Math.min(x.amount,0)}),pay=add(g,function(x){return Math.max(-x.net,0)}),get=add(g,function(x){return Math.max(x.net,0)}),end=Math.round((v.summary.fund+pay-get)*100)/100;
+  return '<div class="card box"><table>'+tr('เก็บจากสมาชิก','+'+baht(add(d,function(x){return Math.max(x.amount,0)})))+
+   f.filter(function(e){return e.amount<0}).map(function(e){return tr(esc(e.title)+' (เงินที่ได้มา)','+'+baht(-e.amount))}).join('')+
+   byCat(f.filter(function(e){return e.amount>0})).map(function(c){return tr('จ่ายค่า'+esc(c.name),'-'+baht(c.total))}).join('')+
+   (back?tr('คืนเงินสมาชิกไปแล้ว',baht(back)):'')+tr('เงินสดที่ควรมีตอนนี้',baht(v.summary.fund),'sum')+
+   (pay||get?tr('รอเก็บเพิ่ม','+'+baht(pay))+tr('ต้องคืนสมาชิก','-'+baht(get))+tr('เหลือหลังเคลียร์ครบ',baht(end)+(end&&Math.abs(end)<1?' (เศษสตางค์)':''),'sum'):'')+'</table>'+
+   (adv.length?'<p class="mute">ไม่รวมของที่สมาชิกออกเงินให้ก่อน '+baht(add(adv,function(e){return e.amount}))+' บาท เพราะไม่ได้จ่ายจากกองกลาง</p>':'')+'</div>';
+}
+function share(v){
+  return codeBox(v)+'<h2>ส่งหน้านี้ให้เพื่อนดู</h2>'+(v.shareUrl?'<p class="mute">ใครมีลิงก์นี้จะเห็นชื่อและยอดเงินของทุกคน และแจ้งโอนเงินได้ แต่แก้ไขอย่างอื่นไม่ได้</p><input readonly aria-label="ลิงก์หน้าสรุป" value="'+esc(v.shareUrl)+'"><p class="row"><button class="main" data-a="copyLink">คัดลอกลิงก์</button><button class="link del" data-a="unshare">ปิดลิงก์</button></p>':
+   '<p class="mute">เพื่อนเปิดดูได้โดยไม่ต้องล็อกอิน ใครมีลิงก์จะเห็นชื่อและยอดเงินของทุกคนในทริปนี้ และแจ้งโอนเงินได้ แต่แก้ไขอย่างอื่นไม่ได้</p><p><button data-a="share">สร้างลิงก์ดูสรุป</button></p>');
+}
+function tabExp(v){
+  return (v.expenses.length?'<div class="card list">'+v.expenses.map(function(e){
+    var k=Object.keys(e.shares),n=e.mode==='some'?add(k,function(i){return e.shares[i]}):k.length;
+    var how=e.mode==='all'?'หารทุกคน':e.mode==='some'?'หาร '+n+' คน':'กำหนดยอด '+n+' รายชื่อ';
+    var body='<div><b>'+esc(e.title)+'</b><br><span class="mute">'+esc([e.category,(e.amount<0?'ช่วยลดยอด เงินอยู่ที่ ':'จ่ายโดย ')+nameOf(e.payer),how,day(e.date)].filter(Boolean).join(' · '))+'</span></div><div class="num">'+baht(e.amount)+'</div>';
+    return '<div class="ex">'+(e.canEdit?'<button class="item" data-a="exp" data-id="'+esc(e.id)+'">'+body+'</button>':'<div class="item">'+body+'</div>')+(e.bill?'<div class="bl"><button data-a="bill" data-id="'+esc(e.id)+'">'+ic('clip')+'ดูบิล</button></div>':e.canEdit?'<div class="bl">'+pickBill(e.id,'แนบบิล')+'</div>':'')+'</div>'}).join('')+'</div>':'<p class="mute">'+(v.members.length?'ยังไม่มีค่าใช้จ่าย':'เพิ่มสมาชิกก่อน แล้วค่อยบันทึกค่าใช้จ่าย')+'</p>');
+}
+function tabDep(v){
+  return (v.stage==='collect'?(v.canManage?'<p class="mute">ถ้าจ่ายเต็มยอด กดรับเงินที่ชื่อในแท็บสรุปได้เลย</p>'+(v.rounds.length?'<p><button data-a="dep">บันทึกยอดที่จ่ายไม่เต็ม</button></p>':''):''):v.canManage?'<p><button class="main" data-a="dep"'+(v.members.length?'':' disabled')+'>บันทึกเงินที่เก็บ</button></p>':'')+depList(v);
+}
+/* เงินที่เก็บ รวมเป็นรายคน แตะเพื่อดูแต่ละรอบ */
+function depList(v){
+  if(!v.deposits.length)return '<p class="mute">ยังไม่ได้เก็บเงินเข้ากองกลาง</p>';
+  var by={},rounds=[],sum=function(a){return baht(add(a,function(d){return d.amount}))};
+  v.deposits.forEach(function(d){(by[d.memberId]=by[d.memberId]||[]).push(d);if(rounds.indexOf(d.label)<0)rounds.push(d.label)});
+  var none=v.members.filter(function(m){return !by[m.id]});
+  return '<div class="card box"><table>'+rounds.map(function(r){return tr(esc(r),sum(v.deposits.filter(function(d){return d.label===r})))}).join('')+tr('รวมเงินที่เก็บ',sum(v.deposits),'sum')+'</table></div>'+
+   '<h2>รายคน</h2><p class="mute">แตะชื่อเพื่อดูแต่ละรอบ</p><div class="card list">'+v.members.filter(function(m){return by[m.id]}).map(function(m){
+    var a=by[m.id];
+    return '<details class="dp"><summary class="item"><div><b>'+esc(m.name)+'</b>'+nx(m.people)+'<br><span class="mute">'+a.length+' รายการ</span></div><div class="num">'+sum(a)+'</div>'+ic('down')+'</summary><div class="sub">'+a.map(function(d){
+     return '<div><span>'+esc(d.label)+(d.date?'<br><span class="mute">'+esc(day(d.date))+'</span>':'')+'</span><div class="num">'+baht(d.amount)+'</div>'+(d.slip?'<button class="link" data-a="slip" data-id="'+esc(d.slip)+'">สลิป</button>':'')+(v.canManage?'<button class="link del" data-a="delDep" data-id="'+esc(d.id)+'" aria-label="ลบ '+esc(d.label)+' ของ '+esc(m.name)+'">ลบ</button>':'')+'</div>'}).join('')+'</div></details>'}).join('')+'</div>'+
+   (none.length?'<p class="mute">ยังไม่มีเงินเก็บ: '+esc(none.map(function(m){return m.name}).join(', '))+'</p>':'');
+}
+function tabMem(v){
+  return (v.canManage?joinBox(v)+'<p class="row"><button class="main" data-a="addMem">เพิ่มสมาชิก</button><button data-a="editTrip">แก้ไขทริป</button><button class="link del" data-a="delTrip">ลบทริป</button></p>':'')+'<div class="card list">'+v.members.map(function(m){
+    var b='<div><b>'+esc(m.name)+'</b>'+nx(m.people)+(m.isMe?' (คุณ)':'')+(m.group||m.email||m.devices||withWho(m)?'<br><span class="mute">'+esc([withWho(m),m.group,m.email,m.devices&&'เข้าแอปแล้ว'].filter(Boolean).join(' · '))+'</span>':'')+'</div>';
+    return v.canManage?'<button class="item" data-a="mem" data-id="'+esc(m.id)+'">'+b+'<span class="mute">แก้ไข</span></button>':m.isMe?'<button class="item" data-a="people" data-id="'+esc(m.id)+'">'+b+'<span class="mute">แก้คนที่มาด้วย</span></button>':'<div class="item">'+b+'</div>'}).join('')+'</div>'+(v.canManage?codeBox(v):'');
+}
+
+/* ---- ฟอร์ม ---- */
+function form(title,html,onsave,ondel){
+  dlg.innerHTML='<form><div class="top"><h2>'+esc(title)+'</h2><button type="button" data-x="close" aria-label="ปิดโดยไม่บันทึก">'+ic('x')+'</button></div>'+html+'<p class="err"></p><div class="row foot">'+(ondel?'<button type="button" class="link del" data-x="del">ลบ</button>':'')+'<button class="main">บันทึก</button></div></form>';
+  var f=$('form',dlg);
+  $('[data-x=close]',f).onclick=function(){dlg.close()};
+  if(ondel)$('[data-x=del]',f).onclick=function(){if(confirm('ลบรายการนี้?'))busy(f,ondel().then(done))};
+  f.onsubmit=function(ev){ev.preventDefault();var p;try{p=onsave(f)}catch(e){$('.err',f).textContent=e.message;return}busy(f,p.then(done))};
+  function done(v){dlg.close();if(v&&v.summary)show(v)}
+  dlg.showModal();return f;
+}
+/* ---- ช่องวันที่และปฏิทินของแอป แสดงเป็น DD/MM/YYYY ---- */
+var TM=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+function dmy(s){return s?s.split('-').reverse().join('/'):''}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dt(v){return '<span class="'+(v?'':'no')+'">'+(dmy(v)||'DD/MM/YYYY')+'</span>'}
+function calOpen(b){
+  var box=$('#cal'),f=b.form,k=b.dataset.d,pair=!!(f.a&&f.b)&&(k==='a'||k==='b'),v={},keys=pair?['a','b']:[k],y,m,months=false,dx=0;
+  keys.forEach(function(n){v[n]=f[n].value});
+  function go(s){y=+s.slice(0,4);m=+s.slice(5,7)-1}
+  go(v[k]||(pair&&(v.a||v.b))||today());
+  function apply(){
+    keys.forEach(function(n){f[n].value=v[n];$('[data-d="'+n+'"]',f).firstChild.outerHTML=dt(v[n])});
+    box.close();
+  }
+  function pick(s){
+    if(!pair){v[k]=s;return apply()}
+    if(k==='a'){v.a=s;if(v.b&&v.b<s)v.b='';k='b'}
+    else if(v.a&&s<v.a){v.a=s;v.b=''}else v.b=s;
+    draw(s);
+  }
+  function step(n){
+    if(months)y+=n;else{m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}}
+    dx=n;draw();
+  }
+  function draw(foc){
+    var h='<div class="sheet">';
+    if(pair)h+='<div class="cr">'+[['a','วันไป'],['b','วันกลับ']].map(function(x){return '<button type="button" data-side="'+x[0]+'" aria-pressed="'+(k===x[0])+'"><small>'+x[1]+'</small><b>'+(dmy(v[x[0]])||'เลือกวัน')+'</b></button>'}).join('')+'</div>';
+    h+='<div class="ch"><button type="button" class="ti" data-m="1" aria-expanded="'+months+'">'+(months?y:TM[m]+' '+y)+ic('down')+'</button><button type="button" data-s="-1" aria-label="'+(months?'ปีก่อน':'เดือนก่อน')+'">'+ic('back')+'</button><button type="button" data-s="1" aria-label="'+(months?'ปีถัดไป':'เดือนถัดไป')+'">'+ic('next')+'</button></div>';
+    var an=dx?' sl" style="--dx:'+dx*24+'px':'';dx=0;
+    if(months)h+='<div class="cm'+an+'">'+TM.map(function(t,i){return '<button type="button" data-mo="'+i+'"'+(i===m?' class="on"':'')+'>'+t+'</button>'}).join('')+'</div>';
+    else{
+      h+='<div class="cg'+an+'">'+['อา','จ','อ','พ','พฤ','ศ','ส'].map(function(d){return '<span>'+d+'</span>'}).join('');
+      var n=new Date(y,m+1,0).getDate(),a=pair?v.a:v[k],z=pair?v.b:'';
+      for(var i=0,g=new Date(y,m,1).getDay();i<g;i++)h+='<i></i>';
+      for(i=1;i<=n;i++){
+        var s=iso(new Date(y,m,i)),on=s===a||(!!z&&s===z),c=(s===today()?'td ':'')+(on?'on ':'')+(a&&z&&a!==z?(s===a?'s':s===z?'e':s>a&&s<z?'in':''):'');
+        h+='<button type="button" data-v="'+s+'" class="'+c+'" aria-label="'+i+' '+TM[m]+' '+y+'"'+(on?' aria-current="date"':'')+'>'+i+'</button>';
+      }
+      h+='</div>';
+    }
+    h+='<div class="cf2"><button type="button" class="link" data-act="clear">ล้างวันที่</button>'+(pair?'':'<button type="button" class="link" data-act="today">วันนี้</button>')+(pair?'<button type="button" class="main" data-act="ok">เลือก</button>':'<button type="button" style="margin-left:auto" data-act="x">ปิด</button>')+'</div></div>';
+    box.innerHTML=h;
+    if(foc){var e=$('[data-v="'+foc+'"]',box);if(e)e.focus()}
+  }
+  box.onclick=function(ev){
+    if(ev.target===box)return box.close();
+    var x=ev.target.closest('button');if(!x)return;var d=x.dataset;
+    if(d.v)pick(d.v);
+    else if(d.side){k=d.side;if(v[k])go(v[k]);draw()}
+    else if(d.s){step(+d.s);var e=$('[data-s="'+d.s+'"]',box);if(e)e.focus()}
+    else if(d.m){months=!months;draw();$('.ti',box).focus()}
+    else if(d.mo){m=+d.mo;months=false;draw();$('.ti',box).focus()}
+    else if(d.act==='clear'){keys.forEach(function(n){v[n]=''});apply()}
+    else if(d.act==='today')pick(today());
+    else if(d.act==='ok')apply();else box.close();
+  };
+  box.onkeydown=function(ev){
+    var n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[ev.key],s=ev.target.dataset.v;if(!n||!s)return;
+    ev.preventDefault();var d=new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8)+n);y=d.getFullYear();m=d.getMonth();draw(iso(d));
+  };
+  var sx=null;
+  box.ontouchstart=function(ev){sx=ev.touches[0].clientX};
+  box.ontouchend=function(ev){var q=ev.changedTouches[0].clientX-sx;if(sx!==null&&Math.abs(q)>60)step(q<0?1:-1);sx=null};
+  draw();box.showModal();
+  var e=$('.on[data-v],.td[data-v]',box);if(e)e.focus({preventScroll:true});
+}
+document.addEventListener('click',function(ev){var b=ev.target.closest('.dt');if(b&&!b.disabled)calOpen(b)});
+function inp(label,name,val,attr){if(/type="date"/.test(attr))return '<label>'+label+'<button type="button" class="dt" data-d="'+name+'" aria-haspopup="dialog">'+dt(val)+ic('cal')+'</button><input type="hidden" name="'+name+'" value="'+esc(val||'')+'"></label>';return '<label>'+label+'<input name="'+name+'" value="'+esc(val==null?'':val)+'" '+(attr||'')+'></label>'}
+function today(){return iso(new Date())}
+function tid(){return S.view.trip.id}
+
+var PROV='กรุงเทพมหานคร กระบี่ กาญจนบุรี กาฬสินธุ์ กำแพงเพชร ขอนแก่น จันทบุรี ฉะเชิงเทรา ชลบุรี ชัยนาท ชัยภูมิ ชุมพร เชียงราย เชียงใหม่ ตรัง ตราด ตาก นครนายก นครปฐม นครพนม นครราชสีมา นครศรีธรรมราช นครสวรรค์ นนทบุรี นราธิวาส น่าน บึงกาฬ บุรีรัมย์ ปทุมธานี ประจวบคีรีขันธ์ ปราจีนบุรี ปัตตานี พระนครศรีอยุธยา พะเยา พังงา พัทลุง พิจิตร พิษณุโลก เพชรบุรี เพชรบูรณ์ แพร่ ภูเก็ต มหาสารคาม มุกดาหาร แม่ฮ่องสอน ยโสธร ยะลา ร้อยเอ็ด ระนอง ระยอง ราชบุรี ลพบุรี ลำปาง ลำพูน เลย ศรีสะเกษ สกลนคร สงขลา สตูล สมุทรปราการ สมุทรสงคราม สมุทรสาคร สระแก้ว สระบุรี สิงห์บุรี สุโขทัย สุพรรณบุรี สุราษฎร์ธานี สุรินทร์ หนองคาย หนองบัวลำภู อ่างทอง อำนาจเจริญ อุดรธานี อุตรดิตถ์ อุทัยธานี อุบลราชธานี'.split(' ');
+var COL={aqua:['#85ced1','ฟ้าอะควา'],mint:['#a8ddd3','มิ้นต์'],sea:['#79bccd','ฟ้าทะเล'],peach:['#f5c9a8','พีช'],leaf:['#b9d99a','เขียวใบไม้'],sand:['#f2d98b','เหลืองทราย'],pink:['#f2b8c0','ชมพู'],lilac:['#c3b8e6','ม่วง']};
+/* ย่อรูปในเครื่องให้พอดีช่องในชีต ข้อมูลตำแหน่งในรูปจะหายไปด้วย */
+function pickBill(id,txt){return '<label class="file">'+ic('clip')+txt+'<input type="file" accept="image/*" data-bill="'+esc(id)+'" aria-label="'+txt+'"></label>'}
+function saveBill(id,img){return call('setBill',{tripId:tid(),id:id,bill:img}).then(function(v){if(dlg.open)dlg.close();show(v);toast(img?'แนบบิลแล้ว':'ลบบิลแล้ว')})}
+function billDlg(id){
+  var e=S.view.expenses.filter(function(x){return x.id===id})[0];
+  call('getBill',{tripId:tid(),id:id}).then(function(d){
+    dlg.innerHTML='<div class="sheet"><div class="top"><h2>'+esc(e.title)+'</h2><button type="button" data-a="close" aria-label="ปิด">'+ic('x')+'</button></div><p class="mute">'+baht(e.amount)+' บาท</p><img class="bill" alt="บิล '+esc(e.title)+'" src="'+esc(d.image)+'">'+
+     (e.canEdit?'<div class="cov">'+pickBill(id,'เปลี่ยนรูป')+'<button type="button" class="link del" data-a="delBill" data-id="'+esc(id)+'">ลบบิล</button></div>':'')+'</div>';
+    dlg.showModal();
+  }).catch(oops);
+}
+document.addEventListener('change',function(ev){
+  var i=ev.target,x=i.dataset&&i.dataset.bill&&i.files[0];if(!x)return;
+  shrink(x,true).then(function(u){return saveBill(i.dataset.bill,u)}).catch(oops);
+});
+function shrink(file,bill){
+  return new Promise(function(ok,no){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onerror=function(){URL.revokeObjectURL(u);no(new Error('เปิดรูปนี้ไม่ได้ ลองเลือกรูปอื่น'))};
+    im.onload=function(){
+      var N=im.naturalWidth,M=im.naturalHeight,z=Math.min(1,Math.sqrt(1.6e6/(N*M))),max=bill?175000:44000,W=bill?Math.round(N*z):560,H=bill?Math.round(M*z):330,out;
+      do{
+        var c=document.createElement('canvas'),k=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k,x;
+        c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+        for(var q=.8;q>.35;q-=.1){out=c.toDataURL('image/jpeg',q);if(out.length<=max)break}
+        W=Math.round(W*.8);H=Math.round(H*.8);
+      }while(out.length>max&&W>120);
+      URL.revokeObjectURL(u);ok(out);
+    };
+    im.src=u;
+  });
+}
+function tripForm(t){
+  var old={cover:t&&C.covers[t.id]},cov,col=t&&t.color||'';
+  var f=form(t?'แก้ไขทริป':'สร้างทริป',inp('ชื่อทริป','nm',t&&t.name,'required maxlength="120"')+'<div class="row">'+inp('วันไป','a',t&&t.startDate,'type="date"')+inp('วันกลับ','b',t&&t.endDate,'type="date"')+'</div>'+
+   inp('ชื่อสถานที่','place',t&&t.place,'maxlength="120" placeholder="เช่น ชื่อที่พัก หรืออุทยาน"')+
+   inp('จังหวัด','prov',t&&t.province,'maxlength="60" list="pv" autocomplete="off" placeholder="พิมพ์เพื่อค้นหา หรือใส่ชื่อประเทศ"')+'<datalist id="pv">'+PROV.map(function(p){return '<option value="'+p+'">'}).join('')+'</datalist>'+
+   '<label>รูปปก</label><div class="cov"></div>'+
+   '<label>สีการ์ด</label><div class="sw">'+Object.keys(COL).map(function(k){return '<label><input type="radio" name="col" value="'+k+'" aria-label="'+COL[k][1]+'"'+(k===col?' checked':'')+'><span style="background:'+COL[k][0]+'"></span></label>'}).join('')+'</div>'+
+   '<label>หมายเหตุ<textarea name="note" rows="2">'+esc(t&&t.note)+'</textarea></label>'+
+   (!t&&S.trips.length?'<label>คัดลอกสมาชิกจาก<select name="copy"><option value="">ไม่คัดลอก</option>'+S.trips.map(function(x){return '<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>'}).join('')+'</select></label>':''),
+   function(f){var c=f.col.value;return call('saveTrip',{id:t&&t.id,name:f.nm.value,startDate:f.a.value,endDate:f.b.value,note:f.note.value,place:f.place.value,province:f.prov.value,color:c,cover:cov,copyFrom:f.copy?f.copy.value:''}).then(function(r){if(cov!==undefined)C.covers[r.id]=cov;if(!t)S.tab='mem';show(r.view)})});
+  function draw(){
+    var now=cov===undefined?old.cover:cov;
+    $('.cov',f).innerHTML=(now?'<img alt="รูปปก" src="'+esc(now)+'">':'')+'<label class="file">'+(now?'เปลี่ยนรูป':'เลือกรูป')+'<input type="file" accept="image/*" aria-label="เลือกรูปปก"></label>'+(now?'<button type="button" class="link del">เอารูปออก</button>':'');
+    $('.cov input',f).onchange=function(){var x=this.files[0];if(x)shrink(x).then(function(u){cov=u;$('.err',f).textContent='';draw()}).catch(function(e){$('.err',f).textContent=e.message})};
+    if(now)$('.cov button',f).onclick=function(){cov='';draw()};
+  }
+  draw();
+}
+function open(id){
+  var c=C.views[id];
+  if(c)try{show(c);window.scrollTo(0,0)}catch(e){delete C.views[id];c=null}
+  if(!c)return call('getTrip',{tripId:id}).then(function(v){show(v)});
+  quiet('getTrip',{tripId:id},fresh,function(e){
+    if(!S.view||S.view.trip.id!==id)return;
+    if(dlg.open)dlg.close();forget(id);drawHome();toast(e.message);
+  });
+  return Promise.resolve();
+}
+function forget(id){S.trips=S.trips.filter(function(x){return x.id!==id});delete C.views[id];delete C.covers[id];keep()}
+function addMem(last){
+  var next=false;
+  var f=form('เพิ่มสมาชิก',(last?'<p role="status"><span class="tag get">เพิ่ม '+esc(last)+' แล้ว</span> ใส่คนต่อไปได้เลย</p>':'')+inp('ชื่อ','nm','','required maxlength="60" autocomplete="off" placeholder="เช่น นุ"')+FAM+
+   '<details class="extra"><summary>ให้คนนี้เข้าแอปได้ (ไม่บังคับ)</summary>'+inp('อีเมล Gmail','email','','type="email" autocomplete="off"')+'</details><p><button type="button" class="link" id="many">มีรายชื่ออยู่แล้ว วางทีเดียวหลายชื่อ</button></p>',
+   function(f){var nm=f.nm.value.trim(),go=next;next=false;
+    return call('addMembers',{tripId:tid(),rows:[{name:nm,people:co(f).length+1,companions:co(f),email:f.email.value.trim()}]}).then(function(v){
+     if(go)setTimeout(function(){addMem(nm)},0);else toast('เพิ่ม '+nm+' แล้ว');return v})});
+  famInit(f,[]);f.nm.focus();
+  $('.foot',f).insertAdjacentHTML('beforeend','<button id="again">บันทึก แล้วเพิ่มคนต่อไป</button>');
+  $('#again',f).onclick=function(){next=true};$('.foot .main',f).onclick=function(){next=false};
+  $('#many',f).onclick=function(){dlg.close();manyForm()};
+}
+function manyForm(){
+  form('วางหลายชื่อ','<label>ใส่ชื่อ บรรทัดละ 1 คน<textarea name="list" rows="8" required placeholder="นุ&#10;ฮาย&#10;พี่เคน"></textarea></label><p class="mute">ถ้าใครมาเป็นครอบครัว แตะ “แก้ไข” ที่ชื่อนั้นทีหลังเพื่อใส่คนที่มาด้วย</p>',
+   function(f){return call('addMembers',{tripId:tid(),rows:f.list.value.split('\n').filter(function(l){return l.trim()}).map(function(l){return {name:l.trim()}})})}).list.focus();
+}
+/* ช่องใส่ชื่อคนที่มาด้วยกัน: 1 ช่อง = 1 คน */
+var FAM='<label>คนในครอบครัวที่มาด้วย</label><div id="co"></div><button type="button" id="fadd">'+ic('plus')+'เพิ่มคนในครอบครัว</button><p class="mute" id="cnt" aria-live="polite"></p>';
+function famInit(f,names){
+  var box=$('#co',f),add=$('#fadd',f);
+  function count(){var n=co(f).length+1;$('#cnt',f).textContent=n===1?'มาคนเดียว ไม่ต้องเพิ่ม':'รวม '+n+' คน ยอดเงินคิดรวมกันในชื่อเดียว';add.disabled=n>=50}
+  function row(v,go){
+    var d=document.createElement('div');d.className='fam';
+    d.innerHTML='<input maxlength="60" autocomplete="off" aria-label="ชื่อคนที่มาด้วย" placeholder="ชื่อ (ยังไม่รู้เว้นว่างได้)" value="'+esc(v)+'"><button type="button" class="link" aria-label="เอาคนนี้ออก">'+ic('x')+'</button>';
+    $('button',d).onclick=function(){d.remove();count();add.focus()};
+    $('input',d).onkeydown=function(ev){if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();if(!add.disabled)row('',true)}};
+    box.appendChild(d);count();if(go)$('input',d).focus();
+  }
+  names.forEach(function(x){row(x)});add.onclick=function(){row('',true)};count();
+}
+function famOf(m){var a=m.companions.slice(0,m.people-1);while(a.length<m.people-1)a.push('');return a}
+function co(f){return $$('#co input',f).map(function(x){return x.value})}
+function peopleForm(id){
+  var m=S.view.members.filter(function(x){return x.id===id})[0];
+  famInit(form('ใครมากับ '+m.name+' บ้าง',FAM+'<p class="mute">รายการที่หารทุกคนจะคิดตามจำนวนนี้ และยอดของทุกคนในทริปจะคำนวณใหม่</p>',
+   function(f){return call('setPeople',{tripId:tid(),id:id,people:co(f).length+1,companions:co(f)})}),famOf(m));
+}
+function memForm(id){
+  var m=S.view.members.filter(function(x){return x.id===id})[0];
+  famInit(form('แก้ไขสมาชิก',inp('ชื่อ','nm',m.name,'required maxlength="60"')+FAM+'<details class="extra"'+(m.email||m.group?' open':'')+'><summary>อีเมลและกลุ่ม (ไม่บังคับ)</summary>'+inp('อีเมล Gmail (ให้เข้าแอปได้)','email',m.email,'type="email"')+inp('กลุ่ม (ชื่อที่อยู่กลุ่มเดียวกันจะรวมยอดให้)','grp',m.group)+'</details>'+(m.devices?'<p class="mute">เข้าแอปด้วยโค้ดแล้ว '+m.devices+' เครื่อง <button type="button" class="link del" data-a="revoke" data-id="'+esc(id)+'">ยกเลิกสิทธิ์เข้าแอป</button></p>':''),
+   function(f){return call('saveMember',{tripId:tid(),id:id,name:f.nm.value,people:co(f).length+1,companions:co(f),group:f.grp.value,email:f.email.value})},
+   function(){return call('deleteMember',{tripId:tid(),id:id})}),famOf(m));
+}
+function depForm(){
+  var v=S.view,rs=v.stage==='collect'?v.rounds:[];
+  var f=form('บันทึกเงินที่เก็บ',(rs.length?'<label>รอบ<select name="label">'+rs.map(function(r){return '<option value="'+esc(r.id)+'">'+esc(r.name)+'</option>'}).join('')+'</select></label>':inp('ชื่อรอบ','label','มัดจำ','required'))+'<div class="row">'+inp('คนละ (บาท)','amt','','type="number" step="0.01" inputmode="decimal" required')+inp('วันที่','date',today(),'type="date"')+'</div>'+
+   '<p class="mute">ชื่อที่มาหลายคน ระบบคูณจำนวนคนให้</p><label>ใครจ่ายแล้วบ้าง</label><button type="button" class="link" id="all">เลือก / ไม่เลือกทั้งหมด</button><div class="checks">'+S.view.members.map(function(m){return '<label><input type="checkbox" value="'+esc(m.id)+'"'+(rs.length?'':' checked')+'>'+esc(m.name)+nx(m.people)+'</label>'}).join('')+'</div>',
+   function(f){return call('addDeposits',{tripId:tid(),round:rs.length?f.label.value:'',label:f.label.value,amount:f.amt.value,date:f.date.value,memberIds:$$('.checks input:checked',f).map(function(x){return x.value})})});
+  $('#all',f).onclick=function(){toggle(f)};
+}
+function toggle(f){
+  var c=$$('.checks input[type=checkbox],.checks select',f),box=function(x){return x.type==='checkbox'},on=!c.every(function(x){return box(x)?x.checked:+x.value>0});
+  c.forEach(function(x){if(box(x))x.checked=on;else x.value=on?x.options.length-1:0});
+}
+function expForm(id){
+  var v=S.view,e=v.expenses.filter(function(x){return x.id===id})[0]||{mode:'all',shares:{},payer:'FUND',date:today(),category:'อาหาร'};
+  var me=v.members.filter(function(m){return m.isMe})[0];if(!id&&me)e.payer=me.id;
+  var cats=(v.canManage?['ที่พัก','มัดจำ']:[]).concat(['อาหาร','เครื่องดื่ม','แอลกอฮอล์','เดินทาง','กิจกรรม','อื่นๆ']);if(e.category&&cats.indexOf(e.category)<0)cats.push(e.category);
+  var f=form(id?'แก้ไขค่าใช้จ่าย':'เพิ่มค่าใช้จ่าย',inp('จำนวนเงิน (บาท)','amt',e.amount&&Math.abs(e.amount),'type="number" step="0.01" inputmode="decimal" placeholder="0.00" required style="font-size:26px;font-weight:600"')+inp('รายการ','ttl',e.title,'required placeholder="เช่น ค่าอาหารเย็น"')+'<div class="row">'+
+   '<label>ใครจ่าย / เงินอยู่ที่ใคร<select name="payer"><option value="FUND">กองกลาง</option>'+v.members.map(function(m){return '<option value="'+esc(m.id)+'"'+(e.payer===m.id?' selected':'')+'>'+esc(m.name)+'</option>'}).join('')+'</select></label>'+
+   '<label>หมวด<select name="cat">'+cats.map(function(c){return '<option'+(c===e.category?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label></div>'+(v.canManage?'':'<p class="mute">ค่าที่พักและมัดจำ คนจัดทริปเป็นคนบันทึก</p>')+
+   '<label>หารอย่างไร<select name="mode">'+[['all','หารเท่ากันทุกคน'],['some','หารเท่ากันเฉพาะบางคน'],['custom','กำหนดยอดรายคน (เช่น ราคาห้องต่างกัน)']].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===e.mode?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label><p class="mute" id="per"></p><div id="who"></div>'+
+   '<label>บิล</label><div class="cov"></div>'+
+   '<details class="extra"'+(e.amount<0?' open':'')+'><summary>'+(v.canManage?'วันที่และประเภทรายการ':'วันที่')+'</summary>'+inp('วันที่','date',e.date,'type="date"')+(v.canManage?'<label>ประเภท<select name="kind"><option value="1">ค่าใช้จ่าย</option><option value="-1"'+(e.amount<0?' selected':'')+'>เงินที่ช่วยลดยอด (เช่น มัดจำของคนที่ไม่ได้ไป)</option></select></label>':'')+'</details>',
+   function(f){return call('saveExpense',{tripId:tid(),id:id,title:f.ttl.value,amount:Math.abs(+f.amt.value)*(f.kind?f.kind.value:1),date:f.date.value,payer:f.payer.value,category:f.cat.value,mode:f.mode.value,shares:shares(f),bill:bil})},
+   id&&function(){return call('deleteExpense',{tripId:tid(),id:id})});
+  var bil;
+  function drawBill(){
+    var has=bil===undefined?e.bill:!!bil;
+    $('.cov',f).innerHTML=(bil?'<img class="b" alt="บิลที่เลือก" src="'+esc(bil)+'">':has?'<span>แนบแล้ว</span>':'')+'<label class="file">'+ic('clip')+(has?'เปลี่ยนรูป':'ถ่ายหรือเลือกรูป')+'<input type="file" accept="image/*" aria-label="แนบบิล"></label>'+(has?'<button type="button" class="link del">เอาออก</button>':'');
+    $('.cov input',f).onchange=function(){var x=this.files[0];if(x)shrink(x,true).then(function(u){bil=u;$('.err',f).textContent='';drawBill()}).catch(function(q){$('.err',f).textContent=q.message})};
+    if(has)$('.cov button',f).onclick=function(){bil='';drawBill()};
+  }
+  drawBill();
+  function shares(f){var o={};$$('#who input,#who select',f).forEach(function(x){if(x.type==='checkbox'){if(x.checked)o[x.value]=1}else if(+x.value)o[x.dataset.m]=+x.value});return o}
+  function who(){
+    var md=f.mode.value;
+    $('#who',f).innerHTML=md==='all'?'':(md==='some'?'<button type="button" class="link" id="all">เลือก / ไม่เลือกทั้งหมด</button>':'')+'<div class="checks">'+v.members.map(function(m){var s=e.mode===md?e.shares[m.id]:'';
+      if(md==='some'&&m.people>1){var o='<option value="0">ไม่หาร</option>';for(var j=1;j<=m.people;j++)o+='<option value="'+j+'"'+(j===Math.min(s||0,m.people)?' selected':'')+'>'+j+' คน</option>';return '<label>'+esc(m.name)+'<select data-m="'+esc(m.id)+'">'+o+'</select></label>'}
+      return md==='some'?'<label><input type="checkbox" value="'+esc(m.id)+'"'+(s?' checked':'')+'>'+esc(m.name)+'</label>':'<label>'+esc(m.name)+'<input type="number" min="0" step="0.01" inputmode="decimal" data-m="'+esc(m.id)+'" value="'+esc(s||'')+'"></label>'}).join('')+'</div>';
+    if($('#all',f))$('#all',f).onclick=function(){toggle(f);per()};per();
+  }
+  function per(){var a=+f.amt.value||0,o=shares(f),k=Object.keys(o),md=f.mode.value,n=md==='all'?heads(v.members):add(k,function(x){return o[x]});
+    $('#per',f).textContent=md==='custom'?'รวมรายคน '+baht(k.reduce(function(s,x){return s+o[x]},0))+' จาก '+baht(a):n?'คนละ '+baht(a/n)+' บาท ('+n+' คน)':'ยังไม่ได้เลือกคนหาร'}
+  f.mode.onchange=who;f.addEventListener('input',per);who();
+}
+
+/* ---- ผู้ใช้ ---- */
+function users(list){
+  head(true,'');S.view=null;S.page='users';
+  app.innerHTML='<h1>ผู้ใช้</h1><p class="mute">คนในหน้านี้สร้างทริปเองได้ ส่วนเพื่อนที่แค่เข้ามาดูหรือบันทึกค่าใช้จ่าย ให้ใส่อีเมลในหน้าสมาชิกของทริปแทน</p><p><button class="main" data-a="addUser">เพิ่มผู้ใช้</button></p><div class="card list">'+list.map(function(u){
+   return '<div class="item"><div><b>'+esc(u.name)+'</b><br><span class="mute">'+esc(u.email)+' · '+(u.role==='admin'?'ผู้ดูแล':'ผู้ใช้')+'</span></div>'+(u.email.toLowerCase()!==S.user.email?'<button class="link del" data-a="delUser" data-id="'+esc(u.email)+'">ลบ</button>':'')+'</div>'}).join('')+'</div>';
+}
+function userForm(){form('เพิ่มผู้ใช้',inp('อีเมล','email','','type="email" required')+inp('ชื่อ','nm','')+'<label>สิทธิ์<select name="role"><option value="user">ผู้ใช้ — สร้างและจัดการทริปของตัวเอง</option><option value="admin">ผู้ดูแล — เห็นและแก้ได้ทุกทริป</option></select></label>',
+  function(f){return call('saveUser',{email:f.email.value,name:f.nm.value,role:f.role.value}).then(users)})}
+
+function clip(t,ok){
+  var a=document.createElement('textarea');a.value=t;(dlg.open?dlg:document.body).appendChild(a);a.select();var y=false;try{y=document.execCommand('copy')}catch(e){}a.remove();
+  toast(y?ok:'คัดลอกไม่ได้ในเบราว์เซอร์นี้');return y;
+}
+function setShare(on){call('setShare',{tripId:tid(),on:on}).then(show).catch(oops)}
+
+var A={
+  home:function(){home().catch(oops)},open:function(id){S.tab='sum';open(id).catch(oops)},
+  code:function(){codeLogin()},codeBack:function(){S.token?start():login()},
+  acceptJ:acceptDlg,rejectJ:function(id){if(confirm('ไม่รับคนนี้เข้าทริป?'))call('rejectJoin',{tripId:tid(),id:id}).then(show).catch(oops)},
+  cancelJ:function(id){if(confirm('ยกเลิกคำขอเข้าทริปนี้?'))call('cancelJoin',{id:id}).then(function(){S.joins=S.joins.filter(function(j){return j.id!==id});if(!S.joins.length&&!S.trips.length&&!S.user.email){S.token='';store(null);return login()}keep();drawHome()}).catch(oops)},
+  revoke:function(id){if(confirm('ยกเลิกสิทธิ์เข้าแอปของชื่อนี้ทุกเครื่อง? ชื่อและยอดเงินยังอยู่'))call('revokeJoins',{tripId:tid(),id:id}).then(function(v){dlg.close();show(v);toast('ยกเลิกสิทธิ์แล้ว')}).catch(oops)},
+  onCode:function(){setCode(true,'ออกโค้ดแล้ว')},newCode:function(){if(confirm('ออกโค้ดใหม่? โค้ดเดิมจะใช้ไม่ได้ คนที่รับแล้วยังเข้าได้ตามเดิม'))setCode(true,'ออกโค้ดใหม่แล้ว')},offCode:function(){if(confirm('ปิดโค้ด? จะไม่มีใครขอเข้าทริปได้จนกว่าจะออกโค้ดใหม่'))setCode(false,'ปิดโค้ดแล้ว')},
+  copyCode:function(){var v=S.view;clip('ชวนเข้าทริป '+v.trip.name+'\nโค้ด: '+fmtCode(v.code)+'\nเปิดลิงก์: '+v.joinUrl+'\nกรอกชื่อตัวเองกับคนที่มาด้วย แล้วรอคนจัดทริปกดรับ','คัดลอกแล้ว ส่งให้เพื่อนได้เลย')},
+  logout:function(){if(S.user&&!S.user.email&&!confirm('ออกจากแอป? จะกลับเข้ามาต้องใส่โค้ดและรอกดรับใหม่'))return;var end=function(){S.token='';store(null);login()};call('logout').then(end,end)},
+  users:function(){call('listUsers').then(users).catch(oops)},addUser:userForm,
+  delUser:function(id){if(confirm('ลบสิทธิ์ของ '+id+'?'))call('deleteUser',{email:id}).then(users).catch(oops)},
+  newTrip:function(){tripForm()},editTrip:function(){tripForm(S.view.trip)},
+  delTrip:function(){if(confirm('ลบทริป “'+S.view.trip.name+'” และรายการเงินทั้งหมด? กู้คืนจากในแอปไม่ได้')){var id=tid();call('deleteTrip',{tripId:id}).then(function(){forget(id);drawHome()}).catch(oops)}},
+  tab:function(id){S.tab=id;show(S.view);window.scrollTo(0,0)},install:install,
+  fab:function(){if(S.view.members.length)return expForm();S.tab='mem';show(S.view);toast('เพิ่มสมาชิกก่อน แล้วค่อยบันทึกค่าใช้จ่าย')},addMem:function(){addMem()},mem:memForm,people:peopleForm,dep:depForm,exp:expForm,bill:billDlg,
+  delBill:function(id){if(confirm('ลบบิลนี้?'))saveBill(id,'').catch(oops)},
+  round:roundForm,album:albumForm,
+  stage:function(id){if(confirm(id==='settle'?'จบทริปและเปิดหน้าสรุปยอด? ทุกคนจะเห็นว่าต้องจ่ายเพิ่มหรือได้คืนเท่าไร กลับมาแก้ได้':'กลับไปช่วงเก็บเงิน? หน้าจ่ายเพิ่ม/ได้คืนจะถูกซ่อนไว้ก่อน'))call('setStage',{tripId:tid(),stage:id}).then(function(v){show(v);window.scrollTo(0,0)}).catch(oops)},
+  payRound:function(id,b){if(confirm('บันทึกว่ารับเงินรอบนี้แล้ว? ยกเลิกได้โดยลบรายการในแท็บเงินที่เก็บ'))call('payRound',{tripId:tid(),round:b.dataset.r,memberIds:id.split(',')}).then(function(v){if(dlg.open)dlg.close();show(v)}).catch(oops)},
+  slip:slipDlg,confirmT:function(id){after('confirmTransfer',id,'ยืนยันรับเงินแล้ว')},
+  rejectT:function(id){if(confirm('ยังไม่ได้รับเงินรายการนี้? รายการแจ้งโอนและสลิปจะถูกลบ และเพื่อนต้องแจ้งใหม่'))after('rejectTransfer',id,'ส่งกลับแล้ว บอกเพื่อนให้เช็กการโอนอีกครั้ง')},
+  pay:payDlg,payTo:payForm,close:function(){dlg.close()},
+  clip:function(id,b){b.textContent=clip(id,'คัดลอกแล้ว')?'คัดลอกแล้ว':'คัดลอกไม่ได้'},
+  share:function(){setShare(true)},unshare:function(){if(confirm('ปิดลิงก์นี้? คนที่มีลิงก์เดิมจะเปิดดูไม่ได้อีก'))setShare(false)},
+  copyLink:function(){clip(S.view.shareUrl,'คัดลอกลิงก์แล้ว')},
+  delDep:function(id){if(confirm('ลบรายการนี้?'))call('deleteDeposit',{tripId:tid(),id:id}).then(show).catch(oops)},
+  settle:function(id){if(confirm('บันทึกว่าเคลียร์ยอดนี้แล้ว? ยกเลิกได้โดยลบรายการ “เคลียร์ยอด” ในแท็บเงินที่เก็บ'))call('settle',{tripId:tid(),memberIds:id.split(',')}).then(function(v){if(dlg.open)dlg.close();show(v)}).catch(oops)}
+};
+document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(b&&b.closest('summary'))ev.preventDefault();if(b&&!document.body.classList.contains('busy'))A[b.dataset.a](b.dataset.id,b)});
+
+function start(){
+  S.token=store();
+  try{var d=JSON.parse(localStorage.getItem('trip_cache'));if(S.token&&d&&d.u){S.user=d.u;S.trips=d.t;S.joins=d.j||[];C.views=d.v;C.covers=d.c;C.ok=true;drawHome()}}catch(e){C={views:{},covers:{}};S.trips=[]}
+  if(S.token)home().catch(function(e){if(S.token){app.innerHTML='<p>'+esc(e.message)+'</p><button data-a="home">ลองใหม่</button>'}});else login();
+}
+if(typeof google==='undefined'){app.innerHTML='<div class="login">'+LOGO+'<h1>ไฟล์นี้เป็นโค้ดสำรอง</h1><p>เปิดใช้งานแอปได้ที่ลิงก์นี้</p><p><a href="https://script.google.com/macros/s/AKfycbww1ziIS3EhC7nA6Gy13dCE2oWldfS4UYg0jTnBKLenee0THOUd-UjCPVutoI1dxxw/exec" target="_blank" rel="noopener">เปิดแอปหารกันดี</a></p></div>'}
+else google.script.url.getLocation(function(l){
+  var q=l&&l.parameter||{},key=q.s;if(!key)return q.j?invited(q.j):start();
+  S.shared=true;S.key=key;S.tab='sum';call('sharedTrip',{key:key}).then(show).catch(function(e){app.innerHTML='<p>'+esc(e.message)+'</p>'});
+});
+})();
+</script>
+</body>
+</html>
