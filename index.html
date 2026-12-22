@@ -85,6 +85,7 @@ button.card{background:#fff;border-radius:20px}
 .trip .badge{position:absolute;right:10px;top:10px;z-index:1;padding:3px 9px;border-radius:9px;font-size:13px;font-weight:600}
 .sheet .checks{grid-template-columns:1fr}.sheet .checks .num{margin-left:auto}
 .pg{height:10px;border-radius:5px;background:#d5e7e2;overflow:hidden;margin:10px 0 4px}.pg i{display:block;height:100%;background:var(--deep);border-radius:5px}
+.pc{padding:18px 16px 14px}.pc p{margin:0}.pc .big{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.pc .pg{display:flex;height:14px;border-radius:7px;margin:12px 0 10px}.pc .pg i{border-radius:0;flex:none}.pc .pg .w{background:var(--sun)}.pc .ln{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.pc .ln:first-of-type{border-top:0}.pc .ln b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.pc .ok{color:var(--getInk)}.pc .no{color:var(--payInk)}
 .rh{display:flex;align-items:center;gap:8px;margin-top:34px}.rh h2{flex:1;margin:0}
 .done summary{padding:12px 16px;font-weight:500;color:var(--deep)}
 .tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px max(10px,env(safe-area-inset-bottom))}
@@ -484,7 +485,7 @@ function tabSum(v){
   if(v.stage==='collect')return collect(v);
   return (v.trip.note?'<p>'+esc(v.trip.note)+'</p>':'')+(S.shared&&!v.locked?'':lockBox(v,g))+
    (v.locked?[]:v.members).filter(function(m){return m.isMe}).map(function(m){return '<div class="card item"><div>'+esc(m.name)+' มาทริปนี้ <b>'+m.people+' คน</b>'+(withWho(m)?'<br><span class="mute">'+esc(withWho(m))+'</span>':'')+'</div><button data-a="people" data-id="'+esc(m.id)+'">แก้คนที่มาด้วย</button></div>'}).join('')+
-   confirmBox(v)+
+   confirmBox(v)+progBox(v)+
    '<h2>ใครต้องจ่าย ใครได้คืน</h2><p class="mute">เอาเงินที่แต่ละคนจ่ายมาแล้ว ลบด้วยส่วนที่ต้องจ่าย แตะที่ชื่อเพื่อดูรายละเอียด</p>'+payBox(v,g)+
    [['ต้องจ่ายเพิ่ม',function(n){return n<0}],['ได้เงินคืน',function(n){return n>0}],['เรียบร้อยแล้ว',function(n){return n===0}]].map(function(k){
     var l=g.filter(function(x){return k[1](x.net)}),s=Math.abs(add(l,function(x){return x.net}));
@@ -632,7 +633,7 @@ function fund(v,g){
   return '<div class="card box"><table>'+tr('เก็บจากสมาชิก','+'+baht(add(d,function(x){return Math.max(x.amount,0)})))+
    f.filter(function(e){return e.amount<0}).map(function(e){return tr(esc(e.title)+' (เงินที่ได้มา)','+'+baht(-e.amount))}).join('')+
    byCat(f.filter(function(e){return e.amount>0})).map(function(c){return tr('จ่ายค่า'+esc(c.name),'-'+baht(c.total))}).join('')+
-   (back?tr('คืนเงินสมาชิกไปแล้ว',baht(back)):'')+tr('เงินสดที่ควรมีตอนนี้',baht(v.summary.fund),'sum')+
+   (back?tr('คืนเงินสมาชิกไปแล้ว',baht(back)):'')+cashEnd(v.summary.fund)+
    (pay||get?tr('รอเก็บเพิ่ม','+'+baht(pay))+tr('ต้องคืนสมาชิก','-'+baht(get))+tr('เหลือหลังเคลียร์ครบ',baht(end)+(end&&Math.abs(end)<1?' (เศษสตางค์)':''),'sum'):'')+'</table>'+
    (adv.length?'<p class="mute">ไม่รวมของที่สมาชิกออกเงินให้ก่อน '+baht(add(adv,function(e){return e.amount}))+' บาท เพราะไม่ได้จ่ายจากกองกลาง</p>':'')+'</div>';
 }
@@ -651,17 +652,54 @@ function tabDep(v){
   return (v.stage==='collect'?(v.canManage?'<p class="mute">ถ้าจ่ายเต็มยอด กดรับเงินที่ชื่อในแท็บสรุปได้เลย</p>'+(v.rounds.length?'<p><button data-a="dep">บันทึกยอดที่จ่ายไม่เต็ม</button></p>':''):''):v.canManage?'<p><button class="main" data-a="dep"'+(v.members.length?'':' disabled')+'>บันทึกเงินที่เก็บ</button></p>':'')+depList(v);
 }
 /* เงินที่เก็บ รวมเป็นรายคน แตะเพื่อดูแต่ละรอบ */
+var CL='เคลียร์ยอด';
+function r2(n){return Math.round(n*100)/100}
+/* เก็บเงินไปถึงไหน: เงินที่เก็บได้ รอยืนยัน และที่ยังขาด */
+function progress(v){
+  var c=v.stage==='collect',g=groups(v),o={got:0,left:0,wait:0,n:0,back:0,owed:0,nb:0};
+  if(c)v.rounds.forEach(function(r){groupsR(v,r).forEach(function(x){o.left-=x.net;o.got+=x.owe+x.net;if(x.net<0&&pend(v,x,r.id))o.wait-=x.net})});
+  else{
+    v.deposits.forEach(function(d){d.amount>0?o.got+=d.amount:o.back-=d.amount});
+    g.forEach(function(x){if(x.net<0){o.left-=x.net;if(pend(v,x))o.wait-=x.net}if(x.net>0){o.owed+=x.net;o.nb++}});
+  }
+  o.n=c?g.filter(function(x,i){return v.rounds.some(function(r){return groupsR(v,r)[i].net<0})}).length:g.filter(function(x){return x.net<0}).length;
+  ['got','left','wait','back','owed'].forEach(function(k){o[k]=r2(o[k])});o.all=r2(o.got+o.left);o.names=g.length;
+  o.pct=o.left?Math.min(99,Math.floor(o.got/o.all*100)):100;return o;
+}
+function progBox(v){
+  var o=progress(v);if(!o.all||(v.stage!=='collect'&&!v.expenses.length))return '';
+  function ln(a,b,k){return '<div class="ln"><span>'+a+'</span><b class="'+k+'">'+b+'</b></div>'}
+  return '<div class="card pc"><p>เก็บเงินแล้ว '+o.pct+'%</p><p class="big">'+baht(o.got)+'</p><p class="mute">จาก '+baht(o.all)+' บาท</p>'+
+   '<div class="pg" role="progressbar" aria-label="เก็บเงินแล้ว" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+o.pct+'"><i style="width:'+o.got/o.all*100+'%"></i>'+(o.wait?'<i class="w" style="width:'+o.wait/o.all*100+'%"></i>':'')+'</div>'+
+   ln('จ่ายครบแล้ว',(o.names-o.n)+' จาก '+o.names+' รายชื่อ',o.n?'':'ok')+
+   (o.n?ln('ยังขาดอีก '+o.n+' รายชื่อ',baht(o.left),'no'):'')+(o.wait?ln('ในนี้แจ้งโอนแล้ว รอยืนยัน',baht(o.wait),''):'')+
+   (o.back||o.owed?ln('คืนคนที่ออกเงินไปก่อน',o.owed?'รอคืนอีก '+baht(o.owed):'คืนครบแล้ว',o.owed?'no':'ok'):'')+'</div>';
+}
+/* เงินเข้า เงินออก บวกลบกันแล้วได้บรรทัดสุดท้าย */
+function cashEnd(n){return n<0?tr('คนจัดทริปออกเงินแทนไปก่อน',baht(-n),'sum'):tr('เงินสดที่ควรมีตอนนี้',baht(n),'sum')}
+function flow(v){
+  var L=[],back=v.deposits.filter(function(d){return d.amount<0}),who=[],out=add(v.expenses.filter(function(e){return e.payer==='FUND'}),function(e){return e.amount}),left=progress(v).left;
+  v.deposits.forEach(function(d){if(d.amount>0&&L.indexOf(d.label)<0)L.push(d.label)});
+  back.forEach(function(d){var n=nameOf(d.memberId);if(who.indexOf(n)<0)who.push(n)});
+  return '<h2>เงินเข้า เงินออก</h2><div class="card box"><table>'+tr('เงินเข้า','','head')+L.map(function(l){return tr(l===CL?'เก็บเพิ่มหลังจบทริป':esc(l),'+'+baht(add(v.deposits,function(d){return d.label===l&&d.amount>0?d.amount:0})))}).join('')+
+   (out||back.length?tr('เงินออก','','head')+(out?tr('จ่ายค่าใช้จ่ายของทริป',(out>0?'-':'+')+baht(Math.abs(out))):'')+(back.length?tr('คืนคนที่ออกเงินไปก่อน<br><span class="mute">'+esc(who.join(', '))+'</span>',baht(add(back,function(d){return d.amount}))):''):'')+
+   cashEnd(v.summary.fund)+'</table>'+(v.summary.fund<0&&left?'<p class="mute">เก็บส่วนที่ขาดอีก '+baht(left)+' บาทครบแล้ว จะได้เงินส่วนนี้คืน</p>':'')+'</div>';
+}
 function depList(v){
-  if(!v.deposits.length)return '<p class="mute">ยังไม่ได้เก็บเงินเข้ากองกลาง</p>';
-  var by={},rounds=[],sum=function(a){return baht(add(a,function(d){return d.amount}))};
-  v.deposits.forEach(function(d){(by[d.memberId]=by[d.memberId]||[]).push(d);if(rounds.indexOf(d.label)<0)rounds.push(d.label)});
-  var none=v.members.filter(function(m){return !by[m.id]});
-  return '<div class="card box"><table>'+rounds.map(function(r){return tr(esc(r),sum(v.deposits.filter(function(d){return d.label===r})))}).join('')+tr('รวมเงินที่เก็บ',sum(v.deposits),'sum')+'</table></div>'+
-   '<h2>รายคน</h2><p class="mute">แตะชื่อเพื่อดูแต่ละรอบ</p><div class="card list">'+v.members.filter(function(m){return by[m.id]}).map(function(m){
-    var a=by[m.id];
-    return '<details class="dp"><summary class="item"><div><b>'+esc(m.name)+'</b>'+nx(m.people)+'<br><span class="mute">'+a.length+' รายการ</span></div><div class="num">'+sum(a)+'</div>'+ic('down')+'</summary><div class="sub">'+a.map(function(d){
-     return '<div><span>'+esc(d.label)+(d.date?'<br><span class="mute">'+esc(day(d.date))+'</span>':'')+'</span><div class="num">'+baht(d.amount)+'</div>'+(d.slip?'<button class="link" data-a="slip" data-id="'+esc(d.slip)+'">สลิป</button>':'')+(v.canManage?'<button class="link del" data-a="delDep" data-id="'+esc(d.id)+'" aria-label="ลบ '+esc(d.label)+' ของ '+esc(m.name)+'">ลบ</button>':'')+'</div>'}).join('')+'</div></details>'}).join('')+'</div>'+
-   (none.length?'<p class="mute">ยังไม่มีเงินเก็บ: '+esc(none.map(function(m){return m.name}).join(', '))+'</p>':'');
+  if(!v.deposits.length)return progBox(v)+'<p class="mute">ยังไม่ได้เก็บเงินเข้ากองกลาง</p>';
+  var c=v.stage==='collect',by={},K=[['ยังจ่ายไม่ครบ',[]],['รอเงินคืน',[]],[c&&!v.rounds.length?'จ่ายแล้ว':'จ่ายครบแล้ว',[]]];
+  v.deposits.forEach(function(d){(by[d.memberId]=by[d.memberId]||[]).push(d)});
+  groups(v).forEach(function(g){g.people.forEach(function(x){
+    var id=x.m.id,n=c?-add(v.rounds,function(r){return add(r.people,function(p){return p.id===id?Math.max(p.owe-p.paid,0):0})}):g.net===0||!v.expenses.length?0:x.p.balance;
+    n=r2(n);K[n<0?0:n>0?1:2][1].push({m:x.m,n:n,w:n<0&&pend(v,g)});
+  })});
+  function row(x){
+    var m=x.m,a=by[m.id]||[],inn=add(a,function(d){return Math.max(d.amount,0)}),out=-add(a,function(d){return Math.min(d.amount,0)});
+    var t='<div><b>'+esc(m.name)+'</b>'+nx(m.people)+'<br><span class="mute">'+(inn?'จ่ายแล้ว '+baht(inn):'ยังไม่ได้จ่าย')+(out?'<br>ได้คืนแล้ว '+baht(out):'')+'</span></div><span class="tag '+(x.w?'wait">รอยืนยัน '+baht(-x.n):x.n<0?'pay">ขาด '+baht(-x.n):x.n>0?'get">รอคืน '+baht(x.n):c&&!v.rounds.length?'zero">'+a.length+' รายการ':'get">ครบแล้ว')+'</span>';
+    return a.length?'<details class="dp"><summary class="item">'+t+ic('down')+'</summary><div class="sub">'+a.map(function(d){
+     return '<div><span>'+(d.label===CL?(d.amount<0?'ได้เงินคืน':'จ่ายเพิ่มหลังจบทริป'):esc(d.label))+(d.date?'<br><span class="mute">'+esc(day(d.date))+'</span>':'')+'</span><div class="num">'+baht(Math.abs(d.amount))+'</div>'+(d.slip?'<button class="link" data-a="slip" data-id="'+esc(d.slip)+'">สลิป</button>':'')+(v.canManage?'<button class="link del" data-a="delDep" data-id="'+esc(d.id)+'" aria-label="ลบ '+esc(d.label)+' ของ '+esc(m.name)+'">ลบ</button>':'')+'</div>'}).join('')+'</div></details>':'<div class="item">'+t+'</div>';
+  }
+  return progBox(v)+flow(v)+'<h2>รายคน</h2><p class="mute">แตะชื่อเพื่อดูว่าจ่ายรอบไหนไปบ้าง</p>'+K.map(function(k){return k[1].length?'<h3>'+k[0]+' <span class="mute">'+k[1].length+' รายชื่อ</span></h3><div class="card list">'+k[1].map(row).join('')+'</div>':''}).join('');
 }
 function tabMem(v){
   return (v.canManage?joinBox(v)+'<p class="row"><button class="main" data-a="addMem">เพิ่มสมาชิก</button><button data-a="editTrip">แก้ไขทริป</button>'+(v.isOwner?'<button class="link del" data-a="delTrip">ลบทริป</button>':'')+'</p>':'')+'<div class="card list">'+v.members.map(function(m){
@@ -943,7 +981,7 @@ var A={
   share:function(){setShare(true)},unshare:function(){if(confirm('ปิดลิงก์นี้? คนที่มีลิงก์เดิมจะเปิดดูไม่ได้อีก'))setShare(false)},
   copyLink:function(){clip(S.view.shareUrl,'คัดลอกลิงก์แล้ว')},
   delDep:function(id){if(confirm('ลบรายการนี้?'))call('deleteDeposit',{tripId:tid(),id:id}).then(show).catch(oops)},
-  settle:function(id){if(confirm('บันทึกว่าเคลียร์ยอดนี้แล้ว? ยกเลิกได้โดยลบรายการ “เคลียร์ยอด” ในแท็บเงินที่เก็บ'))call('settle',{tripId:tid(),memberIds:id.split(',')}).then(function(v){if(dlg.open)dlg.close();show(v)}).catch(oops)}
+  settle:function(id){if(confirm('บันทึกว่าเคลียร์ยอดนี้แล้ว? ยกเลิกได้โดยลบรายการนั้นที่ชื่อคนนี้ในแท็บเงินที่เก็บ'))call('settle',{tripId:tid(),memberIds:id.split(',')}).then(function(v){if(dlg.open)dlg.close();show(v)}).catch(oops)}
 };
 document.addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(b&&b.closest('summary'))ev.preventDefault();if(b&&!document.body.classList.contains('busy'))A[b.dataset.a](b.dataset.id,b)});
 
