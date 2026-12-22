@@ -236,6 +236,7 @@ function call(action,payload){
       document.body.classList.remove('busy');
       if(r&&r.ok)return ok(r.data);
       if(r&&r.code==='AUTH')out(r.error);
+      if(r&&r.code==='RECALC'&&!(payload&&payload.recalc)&&confirm(r.error+'\n\nถ้าเป็นคนที่มีชื่ออยู่แล้ว ให้กดยกเลิก\nยืนยันว่าเป็นคนเพิ่มจริงและให้คำนวณใหม่?'))return call(action,Object.assign({},payload,{recalc:true})).then(ok,no);
       no(new Error(r?r.error:'ไม่ได้รับคำตอบจากระบบ'));
     }).withFailureHandler(function(){
       document.body.classList.remove('busy');no(new Error('เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'));
@@ -543,13 +544,15 @@ function cfBtns(t){return '<div class="row"><button type="button" class="main" d
 /* ---- คนขอเข้าทริป (คนจัดทริปเห็นเท่านั้น) ---- */
 function joinBox(v){
   return v.joins.length?'<h2>ขอเข้าทริป</h2><p class="mute">รับเฉพาะคนที่คุณรู้จัก รับแล้วเขาจะเห็นยอดเงินของทุกคนในทริป</p><div class="card list">'+v.joins.map(function(j){
-    return '<div class="cf"><b>'+esc(j.name)+'</b>'+nx(j.people)+(j.companions.length?'<br><span class="mute">มากับ '+esc(j.companions.join(', '))+'</span>':'')+'<div class="row"><button class="main" data-a="acceptJ" data-id="'+esc(j.id)+'">รับเข้าทริป</button><button class="link del" data-a="rejectJ" data-id="'+esc(j.id)+'">ไม่รับ</button></div></div>'}).join('')+'</div>':'';
+    return '<div class="cf"><b>'+esc(j.name)+'</b>'+nx(j.people)+(j.companions.length?'<br><span class="mute">มากับ '+esc(j.companions.join(', '))+'</span>':'')+dupTxt(j)+(j.match?'<br><span class="mute">ตรงกับ '+esc(mName(j.match))+' ในทริป</span>':'')+'<div class="row"><button class="main" data-a="acceptJ" data-id="'+esc(j.id)+'">รับเข้าทริป</button><button class="link del" data-a="rejectJ" data-id="'+esc(j.id)+'">ไม่รับ</button></div></div>'}).join('')+'</div>':'';
 }
+function mName(id){return S.view.members.filter(function(m){return m.id===id}).map(function(m){return m.name})[0]||''}
+function dupTxt(j){return (j.dup||[]).length?'<br><span class="mute">'+esc(j.dup.join(', '))+' มีชื่อในทริปแล้ว ไม่นับซ้ำ</span>':''}
 function acceptDlg(id){
   var v=S.view,j=v.joins.filter(function(x){return x.id===id})[0];if(!j)return;
   if(!v.members.length)return call('acceptJoin',{tripId:tid(),id:id}).then(function(r){show(r);toast('รับ '+j.name+' แล้ว')}).catch(oops);
-  var hit=v.members.filter(function(m){return m.name.toLowerCase()===j.name.toLowerCase()})[0];
-  var f=form('รับ '+j.name+' เข้าทริป','<label>คนนี้คือใครในทริป<select name="mem"><option value="">เพิ่มเป็นคนใหม่</option>'+v.members.map(function(m){return '<option value="'+esc(m.id)+'"'+(m===hit?' selected':'')+'>'+esc(m.name)+(m.devices?' (เข้าแอปแล้ว)':'')+'</option>'}).join('')+'</select></label><p class="mute">ถ้าคุณใส่ชื่อเขาไว้ก่อนแล้ว ให้เลือกชื่อนั้น จะได้ไม่นับซ้ำ</p><div id="fam2"></div>',
+  var hit=v.members.filter(function(m){return m.id===j.match})[0];
+  var f=form('รับ '+j.name+' เข้าทริป','<label>คนนี้คือใครในทริป<select name="mem"><option value="">เพิ่มเป็นคนใหม่</option>'+v.members.map(function(m){return '<option value="'+esc(m.id)+'"'+(m===hit?' selected':'')+'>'+esc(m.name)+(m.devices?' (เข้าแอปแล้ว)':'')+'</option>'}).join('')+'</select></label><p class="mute">'+(hit?'ชื่อตรงกับ '+esc(hit.name)+' ระบบเลือกให้แล้ว ยอดและรายการโอนเดิมจะอยู่ครบ':'ไม่พบชื่อนี้ในทริป ถ้าเขาใช้ชื่ออื่นอยู่ ให้เลือกชื่อนั้น จะได้ไม่นับซ้ำ')+dupTxt(j)+'</p><div id="fam2"></div>',
    function(f){return call('acceptJoin',{tripId:tid(),id:id,memberId:f.mem.value,family:!!(f.fam&&f.fam.checked)}).then(function(r){toast('รับ '+j.name+' แล้ว');return r})});
   $('.foot .main',f).textContent='รับเข้าทริป';
   function draw(){
