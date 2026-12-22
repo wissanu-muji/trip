@@ -417,7 +417,7 @@ function maps(t){
 function album(v){
   var u=v.trip.album,ok=/^https:\/\//.test(u||'');
   if(ok)return '<div class="alb"><a target="_blank" rel="noopener" href="'+esc(u)+'">'+ic('pic')+'อัลบั้มรูป</a>'+(v.canManage?'<button class="link" data-a="album">แก้ลิงก์</button>':'')+'</div>';
-  return v.canManage?'<div class="alb"><button class="add" data-a="album">'+ic('pic')+'เพิ่มอัลบั้มรูป</button></div>':'';
+  return !S.shared?'<div class="alb"><button class="add" data-a="album">'+ic('pic')+'เพิ่มอัลบั้มรูป</button></div>':'';
 }
 function albumForm(){
   var u=S.view.trip.album;
